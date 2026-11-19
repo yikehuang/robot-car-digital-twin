@@ -16,6 +16,8 @@ The optional new viewer combines live reflectance observations and encoders near
 
 ## 快速开始：离线演示 / Quick start: offline demo
 
+**调试前的历史回放 / Before-tuning historical replay:** 双击 `RUN_OLD_REPLAY.bat`（Python 3/Tkinter），查看旧模型与同次里程计记录的时间差异；不会连接或控制小车。[调试过程、参数表和前后对照图 / Debugging evidence](docs/debugging-evidence-20261119/README.md)。此回放使用已保存结果，与下方运行当前独立模型的演示不同。
+
 1. **下载并解压 / Download and extract**：点击 **Code → Download ZIP**，完整解压仓库。<br>
    Select **Code → Download ZIP** and extract the entire repository.
 2. **安装环境 / Install dependencies**：安装 **Processing 4.5.7**，包含其自带 Java 运行环境和 Network 库。<br>

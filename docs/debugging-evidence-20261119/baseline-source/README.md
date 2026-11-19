@@ -1,0 +1,3 @@
+Historical V2 Processing sources and surface asset, copied byte-for-byte from the pre-corner-fix backup. The original main file is DigitalTwin_LPath.pde. This archive folder is for inspection; it is not a prebuilt executable and its folder name differs from the original Processing sketch name. No private key, firmware image or Wi-Fi configuration is included. See sources-sha256.json for each archived file hash.
+
+For the safe historical playback, use RUN_OLD_REPLAY.bat in the repository root. It reads archived old-model and wheel-odometry results without accessing the robot or changing firmware. Do not mix these V2 controller files into a live V3 sketch without rebuilding and checking protocol compatibility. Existing V3 software and calibration are unchanged.

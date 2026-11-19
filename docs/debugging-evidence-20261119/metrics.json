@@ -1,0 +1,24 @@
+{
+  "trial": 5,
+  "evaluation": "Frozen historical V2 model replay; NOT a new physical before/after test",
+  "old_position_rmse_mm": 58.0551,
+  "refitted_position_rmse_mm": 9.1541,
+  "rmse_reduction_percent": 84.23204851942378,
+  "old_max_same_time_gap_mm": 143.09657148233845,
+  "refitted_max_same_time_gap_mm": 19.81744506741472,
+  "old_gap_at_robot_stop_mm": 17.3019,
+  "refitted_gap_at_robot_stop_mm": 19.3632,
+  "old_heading_gap_at_robot_stop_deg": -6.4875,
+  "refitted_heading_gap_at_robot_stop_deg": 7.5472,
+  "recorded_odom_nearest_nominal_edge_rmse_mm": 4.057444779507908,
+  "old_model_nearest_nominal_edge_rmse_mm": 2.818516662543171,
+  "refitted_model_nearest_nominal_edge_rmse_mm": 10.32997092452033,
+  "nominal_edge_metric_limit": "Nearest-segment distance ignores timing, direction and progress; not equivalent to same-time tracking error.",
+  "fit_trials": [
+    1,
+    4
+  ],
+  "parameter_holdout_trial": 5,
+  "holdout_limit": "Trial 5 inspected in diagnosis; not blind prospective validation",
+  "source_sha256": "3f0ef5fe085faba0c073b56023260b0e5465fa304edb812e64ae273fc4246c07"
+}
