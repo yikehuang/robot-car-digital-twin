@@ -1,0 +1,4 @@
+trial,endpoint_dx_mm,endpoint_dy_mm,straight_distance_1_mm,straight_left_drift_1_deg,clockwise_turn_1_deg,straight_distance_2_mm,straight_left_drift_2_deg,clockwise_turn_2_deg,straight_distance_3_mm,straight_left_drift_3_deg,clockwise_turn_3_deg,straight_distance_4_mm,straight_left_drift_4_deg,clockwise_turn_4_deg,endpoint_closure_mm
+1,5.0,-2.0,203.0,0,93.0,204.0,3.5,92.0,203.0,2.5,92.0,204.0,0,92.0,5.385165
+2,4.0,-2.5,205.0,0,92.5,203.0,3.0,92.0,203.5,2.0,92.0,203.0,3.5,91.0,4.716991
+3,1.5,-2.5,204.0,1.5,91.0,202.5,0.5,92.5,203.0,3.5,92.0,202.0,0.5,90.5,2.915476

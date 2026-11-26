@@ -6,6 +6,7 @@
 run-logs/
 build/
 robot-programs/DigitalTwin_LPath/logs/
+robot-programs/DigitalTwin_SquarePause/logs/
 *.bin
 *.elf
 *.map
