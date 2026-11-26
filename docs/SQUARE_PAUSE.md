@@ -6,7 +6,15 @@
 2. 动作进行中点击 **PAUSE**（快捷键 **P**）。控制器将电机输出归零，约 250 ms 稳定后开放 **CONTINUE**（**C**）。继续时保留当前直线的起始编码器计数和转弯的累计航向目标，滑行计入编码器进度。
 3. **STOP**（空格或 **Esc**）结束整次运行。断连或心跳超时也结束运行。重新连接后从 **START** 开新一圈。
 
-桌面端通过 `SQUARE_PAUSE_V1` 识别配套固件。使用 Arduino IDE 编译并上传副本入口，先把副本中的 `RobotSharedConfig.h` 配成自己的设备。原来已配对的设备可复用其保存在小车上的控制密钥和本机密钥文件。退出其他 TCP 控制窗口后，运行以下命令。
+## Windows 烧录与配对 / Windows flash and pairing
+
+1. 用 USB 数据线接小车，让驱动轮悬空，关闭 Arduino 串口监视器。双击仓库根目录的 `Flash-SquarePause.bat`。它通过 Arduino CLI 自动识别 CH9102 串口、编译并烧录。电脑需安装 [Arduino CLI、M5Stack ESP32 板卡包和固件依赖](../DEPENDENCIES.md)。有多个匹配的设备时可传入 `-Port COM7` 指定串口。烧录保留已保存的 Wi-Fi 和控制密钥。新电脑首次执行时，本车热点名称和随机密码保存在本机的 `robot-deploy.local.json`。
+2. 双击 `Set-SquarePause-WiFi.bat`。先点 **Read saved settings from robot**，再从 **Find networks** 选择网络或手动填写 2.4 GHz Wi-Fi 名称。选择首选或备用位置，输入密码，然后点 **Connect to selected Wi-Fi**。使用已保存的同名网络时可留空密码。**Automatic fallback** 恢复首选优先、备用接替。小车联网后，工具把当前 IP 写入数字孪生的本机配置。自动切换后若 IP 变化，可以重新读取设置并更新地址。
+3. 点 **Pair control key**，将本机现有控制密钥写入小车。首次配对会生成本机密钥。重启 StampC3，并让电脑连接与小车相同的网络。双击 `RUN_SQUARE_PAUSE.bat` 打开数字孪生。实际密码和密钥由本机和小车保存，仓库包含程序与示例值。
+
+On Windows, plug the idle robot in by USB and launch `Flash-SquarePause.bat`. Next, use `Set-SquarePause-WiFi.bat` to choose a 2.4 GHz network, switch to preferred-then-backup mode if needed, and pair the local control key. Reboot the StampC3 after pairing, then launch `RUN_SQUARE_PAUSE.bat` from a PC on the same network.
+
+桌面端通过 `SQUARE_PAUSE_V1` 识别配套固件。也可以从命令行指定密钥路径。
 
 ```powershell
 .\tools\Run-SquarePause.ps1 -KeyFile 'C:\path\to\robot-control.key'

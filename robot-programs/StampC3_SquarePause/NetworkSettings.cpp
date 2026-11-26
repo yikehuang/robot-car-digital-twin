@@ -20,13 +20,13 @@ String jsonString(const char *value) {
 }
 const char PAGE[] PROGMEM = R"HTML(<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LPath Wi-Fi</title>
 <style>body{font:16px system-ui;max-width:680px;margin:30px auto;padding:16px;background:#f4f6f8;color:#172337}section{background:white;padding:20px;margin:14px 0;border-radius:12px}input{box-sizing:border-box;width:100%;padding:10px;margin:6px 0 12px}button{padding:10px 18px;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#46586d}</style>
-<h1>Robot Wi-Fi</h1><p>Automatic priority: Resident first, phone second. The robot hotspot stays available. Network changes and priority checks wait until the robot is stopped.</p><section><h2>Status</h2><pre id="status">Loading...</pre><button id="retry">Search again</button></section>
-<section><h2>1. Resident</h2><form data-profile="0"><label>Wi-Fi name<input name="ssid" maxlength="32" required></label><label>Password<input name="password" type="password" maxlength="63" autocomplete="new-password" placeholder="Leave blank to keep saved password"></label><button>Save</button><small class="saved"></small></form></section>
-<section><h2>2. Phone hotspot</h2><form data-profile="1"><label>Wi-Fi name<input name="ssid" maxlength="32" required></label><label>Password<input name="password" type="password" maxlength="63" autocomplete="new-password" placeholder="Leave blank to keep saved password"></label><button>Save</button><small class="saved"></small></form></section><p id="message" role="status"></p>
+<h1>Robot Wi-Fi</h1><p>Automatic mode tries the preferred profile first and then the backup. Selected mode uses a single profile. The robot hotspot stays available. Network changes and priority checks wait until the robot is stopped.</p><section><h2>Status</h2><pre id="status">Loading...</pre><button id="retry">Search again</button></section>
+<section><h2>1. Preferred network</h2><form data-profile="0"><label>Wi-Fi name<input name="ssid" maxlength="32" required></label><label>Password<input name="password" type="password" maxlength="63" autocomplete="new-password" placeholder="Leave blank to keep saved password"></label><button>Save</button><small class="saved"></small></form></section>
+<section><h2>2. Backup network</h2><form data-profile="1"><label>Wi-Fi name<input name="ssid" maxlength="32" required></label><label>Password<input name="password" type="password" maxlength="63" autocomplete="new-password" placeholder="Leave blank to keep saved password"></label><button>Save</button><small class="saved"></small></form></section><p id="message" role="status"></p>
 <p>Use the connected network's robot IP on TCP port 80 in the Digital Twin. Configuration is available through the robot hotspot on port 8080. A connected status does not establish Internet access or peer-to-peer access on the upstream network.</p>
 <script>
 const statusEl=document.getElementById('status'),message=document.getElementById('message');let initial=true;
-async function refresh(){try{const r=await fetch('/api/network',{cache:'no-store'});if(!r.ok)throw Error('Status '+r.status);const d=await r.json();statusEl.textContent='Policy: Resident > phone\nState: '+d.state+'\nConnected network: '+(d.connected_ssid||'none')+'\nUpstream robot IP: '+d.upstream_ip+'\nRobot hotspot IP: '+d.ap_ip+'\nTelemetry: TCP 80';for(const p of d.profiles){const f=document.querySelector('form[data-profile="'+p.id+'"]');if(initial)f.elements.ssid.value=p.ssid;f.querySelector('.saved').textContent=p.configured?' Password saved':' Password needed';}initial=false;}catch(e){statusEl.textContent='Reconnect to the robot hotspot and refresh. Settings are unavailable while the robot is moving.';}}
+async function refresh(){try{const r=await fetch('/api/network',{cache:'no-store'});if(!r.ok)throw Error('Status '+r.status);const d=await r.json();statusEl.textContent='Policy: '+(d.selected_profile < 0 ? 'Preferred > backup' : (d.selected_profile === 0 ? 'Preferred only' : 'Backup only'))+'\nState: '+d.state+'\nConnected network: '+(d.connected_ssid||'none')+'\nUpstream robot IP: '+d.upstream_ip+'\nRobot hotspot IP: '+d.ap_ip+'\nTelemetry: TCP 80';for(const p of d.profiles){const f=document.querySelector('form[data-profile="'+p.id+'"]');if(initial)f.elements.ssid.value=p.ssid;f.querySelector('.saved').textContent=p.configured?' Password saved':' Password needed';}initial=false;}catch(e){statusEl.textContent='Reconnect to the robot hotspot and refresh. Settings are unavailable while the robot is moving.';}}
 async function post(path,data){const r=await fetch(path,{method:'POST',headers:{'X-Robot-Config':'1','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data)});const text=await r.text();if(!r.ok)throw Error(text);return text;}
 document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();try{message.textContent=await post('/api/profile',{profile:f.dataset.profile,ssid:f.elements.ssid.value,password:f.elements.password.value});f.elements.password.value='';}catch(err){message.textContent=err.message;}}));
 document.getElementById('retry').onclick=async()=>{try{message.textContent=await post('/api/rescan',{});}catch(e){message.textContent=e.message;}};refresh();setInterval(refresh,3000);
@@ -46,6 +46,7 @@ bool NetworkSettings_c::load() {
   Config stored{};
   const bool read = preferences.getBytesLength("profiles") == sizeof(stored) &&
       preferences.getBytes("profiles", &stored, sizeof(stored)) == sizeof(stored);
+  const int8_t selection = preferences.getChar("wifi_select", -1);
   preferences.end();
   if (!read || stored.magic != MAGIC) return false;
   for (int p = 0; p < 2; ++p) {
@@ -55,6 +56,7 @@ bool NetworkSettings_c::load() {
     if (n && n < 8) return false;
   }
   config = stored;
+  selectedProfile = configured(selection) ? selection : -1;
   return true;
 }
 
@@ -78,6 +80,16 @@ bool NetworkSettings_c::setProfile(int p, const String &ssid, const String &pass
   return save(candidate);
 }
 
+bool NetworkSettings_c::selectProfile(int profile) {
+  if (profile != -1 && !configured(profile)) return false;
+  Preferences preferences;
+  if (!preferences.begin("lpathnet", false)) return false;
+  const bool ok = preferences.putChar("wifi_select", static_cast<int8_t>(profile)) == 1;
+  preferences.end();
+  if (ok) selectedProfile = profile;
+  return ok;
+}
+
 void NetworkSettings_c::begin() {
   config.magic = MAGIC;
   strcpy(config.ssid[0], PRIMARY_WIFI_SSID);
@@ -96,7 +108,7 @@ void NetworkSettings_c::begin() {
   web.on("/api/rescan", HTTP_POST, [this]() {
     if (!allowRequest(true)) return;
     restartPending = true; restartAt = millis() + 500;
-    web.send(202, "text/plain", "Automatic network search scheduled.");
+    web.send(202, "text/plain", "Network search scheduled using the current policy.");
   });
   web.onNotFound([this]() { web.send(404, "text/plain", "Not found"); });
   web.begin();
@@ -130,7 +142,7 @@ void NetworkSettings_c::handleSave() {
     web.send(400, "text/plain", "Save failed. Use a 1-32 byte name and 8-63 byte password."); return;
   }
   restartPending = true; restartAt = millis() + 500;
-  web.send(202, "text/plain", "Saved. Automatic priority remains Resident first, phone second.");
+  web.send(202, "text/plain", "Saved. The robot will reconnect using the current policy.");
 }
 
 void NetworkSettings_c::serialInput() {
@@ -149,6 +161,20 @@ void NetworkSettings_c::serialInput() {
 void NetworkSettings_c::executeCommand(const String &line) {
   if (line == "NET STATUS") { if (stopped) report(); return; }
   if (!stopped) { Serial.println("WIFI error=robot_must_be_stopped"); return; }
+  if (line == "NET OPTIONS") {
+    Serial.printf("WIFI_OPTIONS %s\n", statusJson().c_str());
+    return;
+  }
+  if (line == "NET USE AUTO" || line == "NET USE 0" || line == "NET USE 1") {
+    const int choice = line == "NET USE AUTO" ? -1 : line.charAt(8) - '0';
+    if (!selectProfile(choice)) {
+      Serial.println("WIFI error=profile_not_configured_or_storage_failed");
+      return;
+    }
+    Serial.printf("WIFI selected=%d\n", selectedProfile);
+    restartPending = true; restartAt = millis() + 500;
+    return;
+  }
   if (line == "NET CONTROLTEST") {
     Serial.printf("CONTROL_SELFTEST %s\n", remoteControlSelfTest() ? "PASS" : "FAIL"); return;
   }
@@ -188,7 +214,11 @@ void NetworkSettings_c::report() {
 
 String NetworkSettings_c::statusJson() const {
   const bool connected = WiFi.status() == WL_CONNECTED;
-  String result = "{\"policy\":\"resident_then_phone\",\"state\":";
+  String result = "{\"policy\":";
+  result += jsonString(selectedProfile < 0 ? "primary_then_backup" : "selected_only");
+  result += ",\"selected_profile\":" + String(selectedProfile);
+  result += ",\"connected_profile\":" + String(connected ? connectedProfile : -1);
+  result += ",\"state\":";
   result += jsonString(connected ? "connected" : (connecting ? "connecting" : (scanning ? "scanning" : "searching")));
   result += ",\"connected_ssid\":" + jsonString(connected ? WiFi.SSID().c_str() : "");
   result += ",\"upstream_ip\":" + jsonString(WiFi.localIP().toString().c_str());
@@ -229,13 +259,14 @@ void NetworkSettings_c::finishScan(unsigned long now) {
   }
   WiFi.scanDelete(); scanning = false;
   if (WiFi.status() == WL_CONNECTED) {
-    if (connectedProfile == 1 && visible[0] && due(now, residentRetryAt)) connectProfile(0, now);
+    if (selectedProfile < 0 && connectedProfile == 1 && visible[0] && due(now, residentRetryAt)) connectProfile(0, now);
     else scanAt = now + PRIORITY_CHECK_MS;
   } else connectNext(now);
 }
 
 void NetworkSettings_c::connectNext(unsigned long now) {
   for (int p = 0; p < 2; ++p) {
+    if (selectedProfile >= 0 && p != selectedProfile) continue;
     if (visible[p] && configured(p) && !(failedMask & (1 << p))) {
       connectProfile(p, now); return;
     }
@@ -268,7 +299,7 @@ void NetworkSettings_c::update(bool isStopped) {
     const String address = WiFi.localIP().toString();
     if (reportedIp != address) { reportedIp = address; report(); }
     if (scanning) finishScan(now);
-    else if (connectedProfile == 1 && due(now, scanAt) && due(now, residentRetryAt)) startScan(now);
+    else if (selectedProfile < 0 && connectedProfile == 1 && due(now, scanAt) && due(now, residentRetryAt)) startScan(now);
     return;
   }
   if (!reportedIp.isEmpty()) {

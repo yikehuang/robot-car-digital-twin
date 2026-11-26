@@ -3,7 +3,7 @@
 #include <WebServer.h>
 #include "RobotWifiAP.h"
 
-// Priority is fixed: Resident first, phone second. No motion commands exist here.
+// Auto prefers slot 0 over slot 1. USB can pin either slot.
 class NetworkSettings_c {
  public:
   explicit NetworkSettings_c(RobotWifiAP_c &transport, const char *apPassword);
@@ -29,6 +29,7 @@ class NetworkSettings_c {
   uint8_t failedMask = 0;
   int trying = -1;
   int connectedProfile = -1;
+  int selectedProfile = -1;
   unsigned long attemptAt = 0;
   unsigned long scanAt = 0;
   unsigned long residentRetryAt = 0;
@@ -41,6 +42,7 @@ class NetworkSettings_c {
   bool save(const Config &candidate);
   bool configured(int profile) const;
   bool setProfile(int profile, const String &ssid, const String &password);
+  bool selectProfile(int profile);
   void serialInput();
   void executeCommand(const String &line);
   void startScan(unsigned long now);

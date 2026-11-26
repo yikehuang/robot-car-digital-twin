@@ -2,6 +2,7 @@
 **/robot-control.key
 **/robot-host.txt
 **/*.key
+**/robot-deploy.local.json
 # Local execution/build output and device memory images
 run-logs/
 build/

@@ -20,6 +20,8 @@ The optional new viewer combines live reflectance observations and encoders near
 
 **分段暂停版 / Square Pause variant:** 独立的固件和电脑端副本，在每段直行和转弯后等待继续，并支持中途暂停后完成剩余动作。见 [安装与用法 / Setup and controls](docs/SQUARE_PAUSE.md)。
 
+**Windows 小车工具 / Windows robot tools** · [一键烧录 / USB flash](Flash-SquarePause.bat) · [Wi-Fi 与控制密钥设置 / Wi-Fi and control key](Set-SquarePause-WiFi.bat)。
+
 **调试前的历史回放 / Before-tuning historical replay:** 双击 `RUN_OLD_REPLAY.bat`（Python 3/Tkinter），查看旧模型与同次里程计记录的时间差异；不会连接或控制小车。[调试过程、参数表和前后对照图 / Debugging evidence](docs/debugging-evidence-20261119/README.md)。此回放使用已保存结果，与下方运行当前独立模型的演示不同。
 
 1. **下载并解压 / Download and extract**：点击 **Code → Download ZIP**，完整解压仓库。<br>
