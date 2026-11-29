@@ -108,9 +108,11 @@ class Simulator {
     strokeJoin(ROUND);
     surfaceImage = loadSurfaceImage();
     ModelCalibration_c calibration=new ModelCalibration_c();
-    robot = new RobotSimulation_c(calibration.wheelRadiusMm,calibration.wheelSeparationMm,surfaceImage,
-      surfaceOffsetX, surfaceOffsetY);
     controller = new Controller_c();
+    float wheelRadius=(controller.straightCalibration || controller.turnCalibration)?16.12f:calibration.wheelRadiusMm;
+    float trackWidth=controller.turnCalibration?controller.calibrationTrackMm:calibration.wheelSeparationMm;
+    robot = new RobotSimulation_c(wheelRadius,trackWidth,surfaceImage,
+      surfaceOffsetX, surfaceOffsetY);
     liveSession=new LiveSession_c(robot,controller);
     robot.resetForRun(0, 0, 0, 0, 0);
     // Live mode waits for an observed explicit PC start. Opening the
@@ -250,14 +252,31 @@ class Simulator {
   void drawTargetRoute() {
     float[][] points=liveSession.targetPoints();
     pushStyle();stroke(86,102,122);strokeWeight(2/zoom);noFill();
+    if(controller.turnCalibration) {
+      float x=points[0][0], y=points[0][1], heading=liveSession.startTheta;
+      float target=heading+controller.TURN_DIRECTION*HALF_PI;
+      line(x,y,x+85*cos(heading),y+85*sin(heading));
+      dashedSegment(x,y,x+85*cos(target),y+85*sin(target));
+      ellipseMode(CENTER);
+      arc(x,y,130,130,min(heading,target),max(heading,target));
+      worldLabel(controller.rightTurnCalibration?"90 deg right":"90 deg left",x+42,y+98*controller.TURN_DIRECTION,color(65,80,100));
+      popStyle();
+      return;
+    }
     for(int i=0;i<points.length-1;i++)dashedSegment(points[i][0],points[i][1],points[i+1][0],points[i+1][1]);
     fill(86,102,122);ellipse(points[0][0],points[0][1],3/zoom,3/zoom);
-    noFill();ellipse(points[4][0],points[4][1],7/zoom,7/zoom);
-    worldLabel("START / FINISH ("+nf(points[0][0],0,0)+", "+nf(points[0][1],0,0)+")",points[0][0]-10,points[0][1]+60,color(65,80,100));
-    worldLabel(nf(controller.FIRST_LEG_MM,0,0)+" mm",(points[0][0]+points[1][0])/2-22,(points[0][1]+points[1][1])/2+12,color(65,80,100));
+    float[] finish=points[points.length-1];
+    noFill();ellipse(finish[0],finish[1],7/zoom,7/zoom);
+    worldLabel(controller.straightCalibration?"START":"START / FINISH ("+nf(points[0][0],0,0)+", "+nf(points[0][1],0,0)+")",points[0][0]-10,points[0][1]+60,color(65,80,100));
+    worldLabel(nf(controller.SIDE_MM,0,0)+" mm",(points[0][0]+points[1][0])/2-22,(points[0][1]+points[1][1])/2+12,color(65,80,100));
+    if(controller.straightCalibration) {
+      worldLabel("FINISH",finish[0]+10,finish[1]+12,color(65,80,100));
+      popStyle();
+      return;
+    }
     worldLabel("90 deg",points[1][0]+10,points[1][1]+12,color(65,80,100));
-    worldLabel(nf(controller.SECOND_LEG_MM,0,0)+" mm",(points[1][0]+points[2][0])/2+12,(points[1][1]+points[2][1])/2,color(65,80,100));
-    worldLabel("4 sides x 200 mm | 4 right turns",points[3][0]-20,points[3][1]-25,color(65,80,100));
+    worldLabel(nf(controller.SIDE_MM,0,0)+" mm",(points[1][0]+points[2][0])/2+12,(points[1][1]+points[2][1])/2,color(65,80,100));
+    worldLabel("4 sides x 200 mm | 4 "+(liveSession.turnDirection<0?"right":"left")+" turns",points[3][0]-20,points[3][1]-25,color(65,80,100));
     popStyle();
   }
   void drawRunTrace(ArrayList<TracePoint_c> trace,int ink,float weight) {
@@ -282,7 +301,9 @@ class Simulator {
       noStroke();fill(inks[i]);text(names[i],x+26,height-57);
     }
     fill(55,70,90);
-    String note="Grid: 50 mm | Square: 4 x 200 mm, 4 x 90 deg right turn";
+    String note=controller.turnCalibration?"Grid: 50 mm | "+(controller.rightTurnCalibration?"Right":"Left")+" turn: 90 deg | Track: "+controller.calibrationTrackMm+" mm":
+      controller.straightCalibration?"Grid: 50 mm | Straight calibration: 200 mm":
+      "Grid: 50 mm | Square: 4 x 200 mm, 4 x 90 deg "+(liveSession.turnDirection<0?"right":"left")+" turns";
     if(liveSession.hasRun)note="Trial "+liveSession.trial+" | robot time "+nf(liveSession.targetElapsedMs/1000.0,0,2)
       +" s | model time "+nf(robot.getMillis()/1000.0,0,2)+" s"+(liveSession.frozen?" | frozen: "+liveSession.stopReason:"");
     text(note,uiMargin(),height-34);
@@ -510,7 +531,7 @@ class Simulator {
     if (simulatorMode == SANDBOX) return "Mode: Sandbox";
     if (telemetryClient == null) return "Mode: Live comparison — Offline";
     if (liveSession.frozen && liveSession.hasRun) return "Mode: Live — comparison frozen / "+liveSession.stopReason;
-    if (tcpTelemetry.robotState==4 && robotDataFresh()) return "Mode: Live — paused, segment "+(tcpTelemetry.motionStage+1)+" of 8";
+    if (tcpTelemetry.robotState==4 && robotDataFresh()) return "Mode: Live — paused, segment "+(tcpTelemetry.motionStage+1)+" of "+controller.MOTION_STAGE_COUNT;
     if(liveSession.partialRun)return "Mode: Live — connected mid-run; model alignment unavailable";
     if (!liveArmed) return "Mode: Live comparison — Awaiting fresh idle data";
     if (!liveRunning) return "Mode: Live comparison — Armed";
@@ -743,12 +764,14 @@ class Simulator {
   void saveBenchmarkLine(String line) {
     if (benchmarkLog == null) {
       String stamp=year()+""+nf(month(),2)+nf(day(),2)+"_"+nf(hour(),2)+nf(minute(),2)+nf(second(),2)+"_"+millis();
-      benchmarkLogPath=sketchPath("logs/SquarePause_"+stamp+".csv");
+      benchmarkLogPath=sketchPath("logs/"+controller.logPrefix+stamp+".csv");
       benchmarkLog=createWriter(benchmarkLogPath);
       benchmarkLog.println("trial,direction,stage,state,reason,time_ms,left_count,right_count,x_mm,y_mm,theta_rad,left_pwm,right_pwm");
       println("Robot-reported benchmark log: "+benchmarkLogPath);
     }
     benchmarkLog.println(line);
+    if((controller.straightCalibration || controller.turnCalibration) &&
+       (tcpTelemetry.robotState==2 || tcpTelemetry.robotState==3)) benchmarkLog.flush();
     benchmarkLog.flush();
   }
 

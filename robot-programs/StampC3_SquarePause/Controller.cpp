@@ -25,8 +25,9 @@ const unsigned long Controller_c::TELEMETRY_INTERVAL_MS;
 constexpr float Controller_c::WHEEL_RADIUS_MM;
 constexpr float Controller_c::ODOM_WHEEL_SEPARATION_MM;
 constexpr float Controller_c::ENCODER_COUNTS_PER_REV;
-constexpr float Controller_c::FIRST_LEG_MM;
-constexpr float Controller_c::SECOND_LEG_MM;
+constexpr float Controller_c::SIDE_MM;
+constexpr float Controller_c::STRAIGHT_COMMAND_SCALE;
+constexpr float Controller_c::HEADING_COMMAND_SCALE;
 constexpr float Controller_c::TURN_TARGET_SEPARATION_MM;
 constexpr float Controller_c::QUARTER_TURN_RAD;
 const int8_t Controller_c::TURN_DIRECTION;
@@ -242,9 +243,9 @@ bool Controller_c::startPath(
   right_pwm = 0;
 
   ++trial_number;
-  stage = 0;
+  stage = FIRST_MOTION_STAGE;
   state = RUNNING;
-  reason = "straight";
+  reason = TURN_CALIBRATION ? "turn" : "straight";
   post_stop_rows = 0;
   odometry.reset();
   odometry.update(robot.getLeftEncoderCount(), robot.getRightEncoderCount());
@@ -268,7 +269,7 @@ bool Controller_c::startPath(
 bool Controller_c::startStage(
     Robot_c &robot, RobotWifiAP_c &server, unsigned long now) {
   const bool straight = (stage % 2) == 0;
-  stage_heading_target = run_heading + TURN_DIRECTION * QUARTER_TURN_RAD *
+  stage_heading_target = run_heading + TURN_DIRECTION * QUARTER_TURN_RAD * HEADING_COMMAND_SCALE *
       (straight ? stage/2 : (stage+1)/2);
   stage_start_ms = now;
   last_left_progress_ms = now;
@@ -283,8 +284,9 @@ bool Controller_c::startStage(
   wheel_control.reset();
   target_counts = straight
       ? static_cast<int32_t>(lroundf(
-            FIRST_LEG_MM * ENCODER_COUNTS_PER_REV /
-            (2.0f * PI * WHEEL_RADIUS_MM)))
+            SIDE_MM * (STRAIGHT_CALIBRATION ? 1.0f : STRAIGHT_COMMAND_SCALE) * ENCODER_COUNTS_PER_REV /
+            (2.0f * PI * WHEEL_RADIUS_MM))) -
+            (STRAIGHT_CALIBRATION ? STRAIGHT_CALIBRATION_STOP_LEAD_COUNTS : 0)
       : static_cast<int32_t>(lroundf(
             (fmaxf(0.0f, TURN_DIRECTION*(stage_heading_target-odometry.pose.theta)) * TURN_TARGET_SEPARATION_MM * 0.5f) *
             ENCODER_COUNTS_PER_REV / (2.0f * PI * WHEEL_RADIUS_MM)));

@@ -26,6 +26,9 @@ void setup() {
 
   Serial.begin(115200);
   Serial.println("SQUARE_PAUSE_V1 square_control=V3 step_pause=1 pc_start_only");
+  if (Controller_c::STRAIGHT_CALIBRATION) Serial.println("MODE straight_calibration");
+  if (Controller_c::LEFT_TURN_CALIBRATION) Serial.println("MODE left_turn_calibration");
+  if (Controller_c::RIGHT_TURN_CALIBRATION) Serial.println("MODE right_turn_calibration");
   if (!server.begin()) Serial.println("Warning: WiFi AP start failed");
   else { Serial.print("LPath WiFi ready at "); Serial.println(server.ip()); }
 

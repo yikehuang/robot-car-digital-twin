@@ -9,24 +9,38 @@
 #include "WheelSpeedControl.h"
 #include "GridTelemetry.h"
 
-/** Four 200 mm sides and four clockwise quarter-turns; explicit paired PC start. */
+/** Four 200 mm sides and four counterclockwise quarter-turns; explicit paired PC start. */
 class Controller_c {
  public:
   static const unsigned long UPDATE_INTERVAL_MS = 10;
   static const unsigned long TELEMETRY_INTERVAL_MS = 50;
 
   // Freeze the local model at the values established before this benchmark.
-  static constexpr float WHEEL_RADIUS_MM = 16.10f;
-  static constexpr float ODOM_WHEEL_SEPARATION_MM = 83.6f;
+  static constexpr bool STRAIGHT_CALIBRATION = false;
+  static constexpr bool LEFT_TURN_CALIBRATION = false;
+  static constexpr bool RIGHT_TURN_CALIBRATION = false;
+  static constexpr bool TURN_CALIBRATION = LEFT_TURN_CALIBRATION || RIGHT_TURN_CALIBRATION;
+  static constexpr float RIGHT_CALIBRATION_TRACK_MM = 83.0f;
+  static constexpr float WHEEL_RADIUS_MM = STRAIGHT_CALIBRATION || TURN_CALIBRATION ? 16.12f : 16.10f;
+  static const int16_t STRAIGHT_CALIBRATION_STOP_LEAD_COUNTS = 13;
+  static constexpr float LEFT_CALIBRATION_TRACK_MM = 83.6f;
+  static constexpr float ODOM_WHEEL_SEPARATION_MM = RIGHT_TURN_CALIBRATION ? RIGHT_CALIBRATION_TRACK_MM :
+                                                   LEFT_TURN_CALIBRATION ? LEFT_CALIBRATION_TRACK_MM : 83.6f;
   static constexpr float ENCODER_COUNTS_PER_REV = 358.3f;
 
   // The stopping target is separate from the odometry model, as in the turn test.
-  static constexpr float FIRST_LEG_MM = 200.0f;
-  static constexpr float SECOND_LEG_MM = 200.0f;
+  static constexpr float SIDE_MM = 200.0f;
+  // See docs/SQUARE_PAUSE.md for the three-run calibration.
+  static constexpr float STRAIGHT_COMMAND_SCALE = 200.0f / 203.333333f;
+  static const int8_t SQUARE_TURN_DIRECTION = 1;  // -1 clockwise; +1 counterclockwise.
+  static const int8_t TURN_DIRECTION = RIGHT_TURN_CALIBRATION ? -1 : LEFT_TURN_CALIBRATION ? 1 : SQUARE_TURN_DIRECTION;
+  static constexpr float HEADING_COMMAND_SCALE = !TURN_CALIBRATION && TURN_DIRECTION < 0 ? 90.0f / 90.166667f : 1.0f;
   static constexpr float TURN_TARGET_SEPARATION_MM = ODOM_WHEEL_SEPARATION_MM;
-  static const uint8_t MOTION_STAGE_COUNT = 8;
+  // A single-turn calibration reuses stage 1 of the square controller.
+  static const uint8_t FIRST_MOTION_STAGE = TURN_CALIBRATION ? 1 : 0;
+  static const uint8_t MOTION_STAGE_COUNT = TURN_CALIBRATION ? 2 : (STRAIGHT_CALIBRATION ? 1 : 8);
+  static_assert(STRAIGHT_CALIBRATION + LEFT_TURN_CALIBRATION + RIGHT_TURN_CALIBRATION <= 1, "Select one calibration mode");
   static constexpr float QUARTER_TURN_RAD = 1.57079633f;
-  static const int8_t TURN_DIRECTION = -1;  // -1 clockwise; +1 anticlockwise.
   static_assert(TURN_DIRECTION == -1 || TURN_DIRECTION == 1,
                 "TURN_DIRECTION must be -1 or +1");
 

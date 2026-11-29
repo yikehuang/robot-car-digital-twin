@@ -2,7 +2,11 @@ param(
     [string]$Port,
     [string]$ArduinoCli = $env:ARDUINO_CLI,
     [string]$ArduinoConfig = $env:ARDUINO_CLI_CONFIG,
-    [switch]$BuildOnly
+    [switch]$BuildOnly,
+    [switch]$StraightCalibration,
+    [switch]$LeftTurnCalibration,
+    [switch]$RightTurnCalibration,
+    [ValidateSet('82.7','83','83.6','84.5')][string]$TrackWidthMm
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\SquarePause-Usb.ps1"
@@ -10,6 +14,8 @@ $repo = Split-Path $PSScriptRoot -Parent
 $localConfig = Join-Path $repo 'robot-deploy.local.json'
 
 try {
+    if (([int]$StraightCalibration.IsPresent + [int]$LeftTurnCalibration.IsPresent + [int]$RightTurnCalibration.IsPresent) -gt 1) { throw 'Select one calibration mode.' }
+    if (!$TrackWidthMm) { $TrackWidthMm = if ($LeftTurnCalibration) { '83.6' } else { '83' } }
     if (-not $ArduinoCli) { $ArduinoCli = (Get-Command arduino-cli -ErrorAction SilentlyContinue).Source }
     if (-not $ArduinoCli) { throw 'Install Arduino CLI and add it to PATH, or supply -ArduinoCli.' }
     if (-not $ArduinoConfig) {
@@ -41,12 +47,32 @@ try {
     }
 
     $source = Join-Path $repo 'robot-programs\StampC3_SquarePause'
-    $build = Join-Path $repo 'build\square-pause-flash'
+    $variant = if ($StraightCalibration) { 'straight-calibration-flash' }
+        elseif ($LeftTurnCalibration) { "left-turn-$TrackWidthMm-calibration-flash" }
+        elseif ($RightTurnCalibration) { "right-turn-$TrackWidthMm-calibration-flash" }
+        else { 'square-pause-flash' }
+    $build = Join-Path $repo "build\$variant"
     $sketch = Join-Path $build 'sketch\StampC3_SquarePause'
     $binary = Join-Path $build 'output'
     New-Item -ItemType Directory -Path $sketch, $binary -Force | Out-Null
     Get-ChildItem -LiteralPath $source -File | Where-Object Extension -in '.ino', '.cpp', '.h' |
         Copy-Item -Destination $sketch -Force
+    if ($StraightCalibration -or $LeftTurnCalibration -or $RightTurnCalibration) {
+        $controllerConfig = Join-Path $sketch 'Controller.h'
+        $controllerSource = [IO.File]::ReadAllText($controllerConfig)
+        $mode = if ($RightTurnCalibration) { 'RIGHT_TURN_CALIBRATION' }
+            elseif ($LeftTurnCalibration) { 'LEFT_TURN_CALIBRATION' }
+            else { 'STRAIGHT_CALIBRATION' }
+        $default = "$mode = false"
+        if (!$controllerSource.Contains($default)) { throw 'Calibration switch is missing.' }
+        $controllerSource = $controllerSource.Replace($default, "$mode = true")
+        if ($RightTurnCalibration -or $LeftTurnCalibration) {
+            $widthLiteral = if ($TrackWidthMm.Contains('.')) { $TrackWidthMm } else { "$TrackWidthMm.0" }
+            $setting = if ($LeftTurnCalibration) { 'LEFT_CALIBRATION_TRACK_MM' } else { 'RIGHT_CALIBRATION_TRACK_MM' }
+            $controllerSource = $controllerSource -replace "$setting = \d+\.\d+f", "$setting = ${widthLiteral}f"
+        }
+        [IO.File]::WriteAllText($controllerConfig, $controllerSource)
+    }
     $header = Join-Path $sketch 'RobotSharedConfig.h'
     $content = [IO.File]::ReadAllText($header)
     $settings = @{

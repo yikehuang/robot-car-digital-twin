@@ -1,8 +1,20 @@
 /** Independent square-path feedback; never commands real hardware. */
 class Controller_c {
-  final float FIRST_LEG_MM=200.0f, SECOND_LEG_MM=200.0f;
-  final float ASSUMED_RADIUS_MM=16.10f, TURN_TARGET_SEPARATION_MM=83.6f, COUNTS_PER_REV=358.3f;
-  final int MOTION_STAGE_COUNT=8, TURN_DIRECTION=-1;
+  final float SIDE_MM=200.0f;
+  // Match the firmware command calibration documented in docs/SQUARE_PAUSE.md.
+  final float STRAIGHT_COMMAND_SCALE=200.0f/203.333333f;
+  final float CLOCKWISE_HEADING_SCALE=90.0f/90.166667f;
+  final float COUNTS_PER_REV=358.3f;
+  final boolean straightCalibration=Boolean.getBoolean("square.straightCalibration");
+  final boolean leftTurnCalibration=Boolean.getBoolean("square.leftTurnCalibration");
+  final boolean rightTurnCalibration=Boolean.getBoolean("square.rightTurnCalibration");
+  final boolean turnCalibration=leftTurnCalibration || rightTurnCalibration;
+  final float calibrationTrackMm=Float.parseFloat(System.getProperty("square.calibrationTrackMm",leftTurnCalibration?"83.6":"83"));
+  final String logPrefix=turnCalibration?(leftTurnCalibration?"LeftTurnCalibration_":"RightTurnCalibration_")+calibrationTrackMm+"mm_":
+    straightCalibration?"StraightCalibration_":"SquarePause_";
+  final int FIRST_MOTION_STAGE=turnCalibration?1:0;
+  final int MOTION_STAGE_COUNT=turnCalibration?2:straightCalibration?1:8, TURN_DIRECTION=rightTurnCalibration?-1:1;
+  int turnDirection=TURN_DIRECTION;
   final int WAITING=0, RUNNING=1, COMPLETE=2, ERROR_STOPPED=3;
   int signal=0, state=WAITING, stage=0, target=0;
   long lastUpdateMs=0, stageStart=0, settleStart=0, lastLeftTime=0, lastRightTime=0, lastWheelTime=0;
@@ -30,24 +42,26 @@ class Controller_c {
     lastWheelTime=lastLeftTime=lastRightTime=robot.getMillis();
   }
   void beginStage(RobotSimulation_c robot, long now) {
-    stageHeadingTarget=runHeading+TURN_DIRECTION*(float)(Math.PI/2)*(stage%2==0?stage/2:(stage+1)/2);
+    robot.motors.counterclockwiseRun=turnDirection>0;
+    float headingScale=!turnCalibration && turnDirection<0 ? CLOCKWISE_HEADING_SCALE : 1.0f;
+    stageHeadingTarget=runHeading+turnDirection*(float)(Math.PI/2)*headingScale*(stage%2==0?stage/2:(stage+1)/2);
     stageStart=now; lastLeftTime=lastRightTime=lastWheelTime=now;
     startLeft=leftCount(robot); startRight=rightCount(robot); lastLeft=lastRight=previousLeft=previousRight=0;
     wheels.reset(); leftBraking=rightBraking=false;
-    float distance=stage%2==1 ? Math.max(0.0f,TURN_DIRECTION*(stageHeadingTarget-robot.odometry.pose.theta))*TURN_TARGET_SEPARATION_MM/2.0f : FIRST_LEG_MM;
-    target=Math.round(distance*COUNTS_PER_REV/(2.0f*(float)Math.PI*ASSUMED_RADIUS_MM));
+    float distance=stage%2==1 ? Math.max(0.0f,turnDirection*(stageHeadingTarget-robot.odometry.pose.theta))*robot.wheelSeparationMm/2.0f : SIDE_MM*(straightCalibration?1.0f:STRAIGHT_COMMAND_SCALE);
+    target=Math.round(distance*COUNTS_PER_REV/(2.0f*(float)Math.PI*robot.wheelRadiusMm));
     active=true; reason=stage%2==1 ? "turn" : "straight";
     command(robot,60,60);
   }
   void command(RobotSimulation_c robot, int left, int right) {
-    robot.setMotorPWM(left*(stage%2==1 ? -TURN_DIRECTION : 1),right*(stage%2==1 ? TURN_DIRECTION : 1));
+    robot.setMotorPWM(left*(stage%2==1 ? -turnDirection : 1),right*(stage%2==1 ? turnDirection : 1));
   }
   void update(RobotSimulation_c robot) {
     long now=robot.getMillis();
     if(now-lastUpdateMs<10) return;
     lastUpdateMs=now;
     if(signal==0 || state!=RUNNING) { robot.setMotorPWM(0,0); return; }
-    if(!started) { started=true; runHeading=robot.odometry.pose.theta; stage=0; beginStage(robot,now); return; }
+    if(!started) { started=true; runHeading=robot.odometry.pose.theta; stage=FIRST_MOTION_STAGE; beginStage(robot,now); return; }
     if(!active) {
       if(now-settleStart>=250) {
         stage++;
@@ -56,8 +70,8 @@ class Controller_c {
       }
       return;
     }
-    int left=(leftCount(robot)-startLeft)*(stage%2==1 ? -TURN_DIRECTION : 1);
-    int right=(rightCount(robot)-startRight)*(stage%2==1 ? TURN_DIRECTION : 1);
+    int left=(leftCount(robot)-startLeft)*(stage%2==1 ? -turnDirection : 1);
+    int right=(rightCount(robot)-startRight)*(stage%2==1 ? turnDirection : 1);
     float dt=(float)(now-lastWheelTime);
     wheels.observe(left-previousLeft,right-previousRight,dt);
     previousLeft=left;previousRight=right;lastWheelTime=now;
@@ -73,12 +87,12 @@ class Controller_c {
     float rateSum=Math.max(0.0f,wheels.rateLeft+wheels.rateRight);
     boolean reached=stage%2==0
       ? target-(left+right)*0.5f<=wheels.brakeCounts(rateSum*0.5f)
-      : TURN_DIRECTION*(stageHeadingTarget-robot.odometry.pose.theta)<=rateSum*robot.odometry.mmPerEncoderCount/83.6f*wheels.coastMs;
+      : turnDirection*(stageHeadingTarget-robot.odometry.pose.theta)<=rateSum*robot.odometry.mmPerEncoderCount/robot.wheelSeparationMm*wheels.coastMs;
     if(reached)leftBraking=rightBraking=true;
     if(leftBraking && rightBraking) {
       robot.setMotorPWM(0,0); active=false; settleStart=now; reason="settling"; return;
     }
-    int[] pwm=wheels.commands(left,right,target,dt,stage%2==1,stage%2==1 && TURN_DIRECTION<0,leftBraking,rightBraking,robot.odometry.pose.theta-stageHeadingTarget);
+    int[] pwm=wheels.commands(left,right,target,dt,stage%2==1,stage%2==1 && turnDirection<0,leftBraking,rightBraking,robot.odometry.pose.theta-stageHeadingTarget);
     if(now-stageStart<80) { if(!leftBraking && left<3)pwm[0]=60; if(!rightBraking && right<3)pwm[1]=60; }
     command(robot,pwm[0],pwm[1]);
   }

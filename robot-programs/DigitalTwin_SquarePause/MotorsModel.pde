@@ -1,10 +1,11 @@
 /**
- * @brief Effective PWM-to-encoder response fitted on recorded trials 1 and 3.
+ * @brief Effective PWM-to-encoder response fitted to recorded square runs.
  * @note Gains are in encoder counts/ms/PWM. Geometry is a separate assumption.
  */
 class MotorsModel_c {
   final float maximumWheelSpeedMmPerMs = 0.25;
   boolean fitted=true;
+  boolean counterclockwiseRun=false;
   ModelCalibration_c calibration=new ModelCalibration_c();
   MotorModel_c left = new MotorModel_c();
   MotorModel_c right = new MotorModel_c();
@@ -19,8 +20,13 @@ class MotorsModel_c {
   /** Integrates a first-order response exactly over one constant-command step. */
   void update(float mmPerCount,int dtMs) {
     if(fitted) {
-      left.updateFitted(calibration.leftForwardGain,calibration.leftReverseGain,calibration.responseTauMs,calibration.coastTauMs,mmPerCount,dtMs);
-      right.updateFitted(calibration.rightForwardGain,calibration.rightReverseGain,calibration.responseTauMs,calibration.coastTauMs,mmPerCount,dtMs);
+      float driveTau=counterclockwiseRun?calibration.ccwResponseTauMs:calibration.responseTauMs;
+      float coastTau=counterclockwiseRun?calibration.ccwCoastTauMs:calibration.coastTauMs;
+      float leftForward=counterclockwiseRun?calibration.ccwLeftForwardGain:calibration.leftForwardGain;
+      float leftReverse=counterclockwiseRun?calibration.ccwLeftReverseGain:calibration.leftReverseGain;
+      float rightForward=counterclockwiseRun?calibration.ccwRightForwardGain:calibration.rightForwardGain;
+      left.updateFitted(leftForward,leftReverse,driveTau,coastTau,mmPerCount,dtMs);
+      right.updateFitted(rightForward,calibration.rightReverseGain,driveTau,coastTau,mmPerCount,dtMs);
     } else {
       left.updateBaseline(maximumWheelSpeedMmPerMs,dtMs);
       right.updateBaseline(maximumWheelSpeedMmPerMs,dtMs);

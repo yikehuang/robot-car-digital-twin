@@ -1,5 +1,6 @@
-param([string]$ProcessingHome, [string]$RobotHost, [string]$KeyFile, [switch]$Demo)
+param([string]$ProcessingHome, [string]$RobotHost, [string]$KeyFile, [switch]$Demo, [switch]$StraightCalibration, [switch]$LeftTurnCalibration, [switch]$RightTurnCalibration, [ValidateSet('82.7','83','83.6','84.5')][string]$TrackWidthMm)
 $ErrorActionPreference = 'Stop'
+if (([int]$StraightCalibration.IsPresent + [int]$LeftTurnCalibration.IsPresent + [int]$RightTurnCalibration.IsPresent) -gt 1) { throw 'Select one calibration mode.' }
 . (Join-Path $PSScriptRoot 'Processing-Paths.ps1')
 $repo = Split-Path $PSScriptRoot -Parent
 $processing = Resolve-Processing $ProcessingHome
@@ -25,6 +26,10 @@ if (!(Test-Path -LiteralPath $classFile) -or $latestSketch.LastWriteTime -gt (Ge
 }
 if ($RobotHost -and $RobotHost -notmatch '^[A-Za-z0-9.-]{1,253}$') { throw 'Use a robot IP address or hostname.' }
 $appOptions = @('-Dsquare.demo=' + $Demo.IsPresent.ToString().ToLowerInvariant())
+if ($StraightCalibration) { $appOptions += '-Dsquare.straightCalibration=true' }
+if (!$TrackWidthMm) { $TrackWidthMm = if ($LeftTurnCalibration) { '83.6' } else { '83' } }
+if ($LeftTurnCalibration) { $appOptions += @('-Dsquare.leftTurnCalibration=true', "-Dsquare.calibrationTrackMm=$TrackWidthMm") }
+if ($RightTurnCalibration) { $appOptions += @('-Dsquare.rightTurnCalibration=true', "-Dsquare.calibrationTrackMm=$TrackWidthMm") }
 if ($RobotHost) { $appOptions += '-Dsquare.pause.host=' + $RobotHost }
 if ($KeyFile) {
     $resolvedKey = (Resolve-Path -LiteralPath $KeyFile).Path

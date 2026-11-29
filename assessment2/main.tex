@@ -1,0 +1,125 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{lmodern}
+\usepackage{cw2026-paper}
+
+\newcommand{\PaperTitle}{Where does a square path diverge?\\
+  Evaluating an encoder-controlled robot and its digital twin}
+\newcommand{\StudentNumbers}{CLOSEAI}
+\newcommand{\dg}{\ensuremath{^{\circ}}}
+
+\begin{document}
+\PaperTitleBlock
+\begin{multicols*}{2}
+\raggedcolumns
+
+\section{Introduction}
+We investigated how faithfully a Processing digital twin reproduces a square driven by a Pololu 3pi+ robot with a StampC3 controller. The robot executes four 200~mm straights and four in-place 90\dg\ left turns (Fig.~\ref{fig:setup}). Each straight exposes wheel imbalance, while repeated turns expose errors that can accumulate or cancel in the final pose. This follows the course's Path Reproduction task and twin evaluation brief \cite{project,phase2}. The comparison tests which modelling choices matter for this task, a central question in work on the reality gap \cite{jakobi}.
+
+\PaperFigure[42mm]{figures/setup_ccw_frames.pdf}{}{}
+  {Nominal route and chassis reference points. Frames (a)--(c) pair the physical robot (left) with the twin display (right). Times are relative to the supplementary video.}{fig:setup}
+
+Which part of the counterclockwise (CCW) motor fit improves encoder-referenced prediction, and where does disagreement remain under feedback? We expected gain calibration to improve prediction under identical PWM and turn errors to be more visible at action boundaries than at closure.
+
+\section{Implementation}
+The supplied platform exposes motor commands and counts from the Pololu quadrature encoders \cite{pololu}. Our controller adds the eight-action sequence and wheel feedback, with a 10~ms update interval and nominal 50~ms telemetry interval. Straights stop using encoder progress and a braking allowance. Turns target cumulative heading relative to the start, so a preceding heading deviation changes the required turn. Both versions settle for 250~ms. The robot then waits for the operator, while simulation advances automatically.
+
+\PaperFigure[43mm]{figures/controller.pdf}{}{}
+  {Nominal sequence. Advance is manual on the robot and automatic in simulation after settling. Repeat the straight--turn sequence until four sides are complete.}{fig:implementation}
+
+Our Processing motor model estimates encoder rate $v$ from PWM $u$ with gain $k$ and time constant $\tau$:
+\[
+ \dot v=(ku-v)/\tau,\quad
+ \Delta s=\frac{2\pi r}{N}\int v\,dt,\quad
+ \Delta\theta=\frac{\Delta s_R-\Delta s_L}{b}.
+\]
+Here $\Delta s$ is a wheel's travel, $r$ is wheel radius, $N$ is counts per revolution, and $b$ is wheel spacing. The CCW fit used gains of 0.00933, 0.00905 and 0.01140 counts\,ms$^{-1}$\,PWM$^{-1}$ for left forward, left reverse and right forward. Drive and coast time constants were 71.65 and 10.86~ms. The right-reverse gain was inherited because this path scarcely excites it.
+
+\textbf{Informed parameter choice.} For 200~mm commands, the 16.10~mm radius setting gave 204~mm twice. With 16.135~mm and braking 13 counts earlier, the distances were 198.5 and 199.5~mm. The 16.12~mm setting has a 200~mm paper entry without a verified trial ID. The change in braking prevents attributing the difference to radius alone. Isolated left turns at 83.6, 83.0 and 82.7~mm wheel spacing gave 93, 91 and 91\dg. Historical right turns at 83.0, 83.6 and 84.5~mm gave 89, 90 and 92\dg. We retained $r=16.10$~mm, $b=83.6$~mm and $N=358.3$ in both models to match the evaluated square and isolate changes to motor response. This route uses encoder feedback. The Phase~1 reflectance edge response would matter if floor markers informed the controller, since sensor fidelity matters when it changes task-relevant observations \cite{durst}.
+
+\section{Experimental method}
+\subsection*{Variables and conditions}
+\begin{minipage}{\linewidth}
+\captionof{table}{Variables and controls for the model comparison.}
+\label{tab:variables}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}p{18mm}X@{}}
+\toprule
+\textbf{Type} & \textbf{Setting or observation} \\
+\midrule
+Independent & Prior or CCW motor gains and time constants, varied separately under identical logged PWM. \\
+Dependent & Position (mm) and heading (\dg) from encoders and simulation; chassis marks and paper turn readings. \\
+Controlled & Same replay input, initial pose, geometry and 10~ms maximum integration step; both controllers perform the same CCW sequence. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\subsection*{Metrics}
+Position RMSE uses the Euclidean gap at each common sample. Heading RMSE uses wrapped angular differences. Closure is the distance between initial and final position. A completed trial records eight actions and terminal completion. Aborted or incomplete traces remain in the evidence but are excluded from full-lap scoring.
+
+\subsection*{Procedure and analysis}
+We measured the physical robot using the midpoints of the front and rear of the chassis. Before each run, we aligned the robot with the marked starting direction and reset the encoder-based pose. We logged PWM commands, encoder counts and the estimated pose during the run. For each complete lap, we marked both chassis points at nine settled poses: the start and after each of the eight actions. The directed line from the rear midpoint to the front midpoint defined the robot's heading. For each straight, we measured the distance between the initial and final rear marks and the change in heading between the two marked poses. For each turn, we measured the angle between the pre-turn and post-turn heading lines and recorded the turning direction. We defined the initial rear midpoint as the origin, with $+y$ along the initial heading and $+x$ to the robot's right. After the fourth turn, we recorded the final rear-point coordinates and calculated the closure error as $e_c = \sqrt{x_f^2 + y_f^2}$, where $x_f$ and $y_f$ are the final rear-point coordinates in millimetres. These measurements describe displacement and heading changes between stationary poses. Continuous tracking would be needed to measure the full travelled path.
+
+The fit used trials 1 and 2 from 26 November (16:04). The held-out lap was trial 4 on 28 November (03:11, CSV lines 1800--2058, 256 unique timestamps, 58~ms maximum sample gap). Historical trial 5 provides a seven-action check (1,273 timestamps, 100~ms maximum sample gap over that prefix). The final turn had incomplete telemetry. All four variants replay identical PWM within each trace, keeping the last command at each timestamp. For autonomous simulation we align completed actions to allow different dwell times. The operator confirmed the retest readings match paper lap 1. They are counted once. Laps 2--5 show unpaired repeat variation.
+
+\section{Results}
+\PaperFigure[54mm]{figures/path_comparison.pdf}{}{}
+  {Trajectories for the held-out lap. Symbols mark final positions and the open circle marks the shared start. Replays use identical recorded PWM.}{fig:path}
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Replay RMSE as position (mm) / heading (\dg). Historical scores cover seven actions.}
+\label{tab:ablation}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Fit parameters & Full lap & Historical \\
+\midrule
+Prior & 68.34 / 29.30 & 27.02 / 7.29 \\
+CCW gains only & 43.46 / 18.31 & 11.89 / 3.62 \\
+CCW time constants only & 72.79 / 31.56 & 30.86 / 9.01 \\
+Both & 48.54 / 20.57 & 10.33 / 2.28 \\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+
+Gains alone cut full-lap position and heading RMSE by 36.4\% and 37.5\%, respectively, relative to the prior fit. The combined fit ranked first on the 1,273-sample historical prefix (10.33~mm, 2.28\dg), while gains alone ranked first on the 256-sample full lap. In the autonomous comparison, the largest matched position gap was 3.55~mm after turn 2 and the largest cumulative heading gap was 3.00\dg\ after turn 4.
+
+\PaperFigure[46mm]{figures/turn_comparison.pdf}{}{}
+  {Four turns across five paper laps, with the evaluation encoder trace and the autonomous simulation. Points represent individual readings; the dashed line is 90\dg. Grey paper laps are unpaired.}{fig:turns}
+
+Turn 2 measured 88.50\dg\ on paper and 93.65\dg\ by encoders, the largest paired turn gap (5.15\dg). Across five paper laps, turn 3 had the widest spread (88.5--94.0\dg). Turn 4 ranged from 88 to 90\dg\ on paper (Fig.~\ref{fig:turns}). The retest encoders indicated 93.07\dg\ and simulation 90.01\dg. Across four straights, paper distances ranged from 201 to 206~mm (mean 202.5~mm). Encoder distances ranged from 200.01 to 200.17~mm (mean 200.05~mm). The largest difference was 5.83~mm on straight 1. Closure was 12.30~mm on paper, 1.99~mm by encoders and 0.21~mm in autonomous simulation.
+
+\section{Discussion and conclusion}
+\subsection*{Interpretation}
+Table~\ref{tab:ablation} favours gain calibration. Adding fitted time constants to the fitted gains raised full-lap position RMSE by 5.08~mm but lowered it by 1.56~mm on the historical prefix. This ranking change is a reason to validate model complexity on the target task \cite{truong}. Replay errors accumulate without feedback, and held PWM may miss shorter commands. Autonomous and replay errors differ in feedback and alignment. Individual turns can exceed 90\dg\ when the controller corrects prior heading error.
+
+\subsection*{Practical debugging}
+During early straight tests, the left wheel responded more slowly under the same PWM command. Motor resistance was not measured, so the cause remained unresolved. To limit per-stage retuning, we tried a shared initial PWM of 65. We observed steadier motion and about 1--2\dg\ of heading deviation in that exploratory setup. The held-out lap began at PWM 60 per wheel.
+
+After an interrupted run, the physical path alone did not identify the last completed action. We ran the twin alongside the robot and matched the four straight and four turn boundaries to the paper marks using the logged stage and completion status. Transfer to other paths remains untested.
+
+\subsection*{Limitations and next experiment}
+Paper closure follows the rear mark and the two digital estimates follow the axle centre. Comparison requires adding the measured axle-to-mark vector, rotated by heading, at both endpoints. That offset and marking uncertainty were unquantified. Figure~\ref{fig:turns} shows between-lap spread. Only one complete lap supports the paired comparison, and encoder replay cannot distinguish slip from odometry error.
+
+Next, record calibrated overhead footage and CSV trial IDs for repeated laps. Compare a common chassis point. Repeated clockwise and counterclockwise squares would help assess systematic errors from wheel diameter differences and effective wheelbase \cite{borenstein}.
+
+\subsection*{Conclusion}
+Gain calibration lowered position RMSE from 68.34 to 43.46~mm on the full held-out replay and improved the historical prefix. This benefit is encoder-referenced. Physical pose validation requires matched trials and a shared reference point.
+
+\section*{Evidence and sources}
+\small \href{https://github.com/yikehuang/robot-car-digital-twin/tree/main/assessment2}{Code and data on GitHub}. \href{https://youtu.be/Ea2cmVQNnlc}{Watch the group video on YouTube}. See \texttt{attachments/README.md} for the original CCW clip and file index. The raw fit and evaluation files are
+\texttt{SquarePause\_20261126\_160424\_2327.csv} and
+\texttt{SquarePause\_20261128\_031159\_170150.csv}.
+Paper readings are in \texttt{Robot\_Trials\_Comparison.xlsx}.
+The firmware \texttt{Controller.cpp} captures telemetry and \texttt{LPathController.pde} is the simulation controller. \texttt{ModelCalibration.pde} gives the settings. \texttt{replay.py}, \texttt{ablation.py}, \texttt{AutonomousSquare.java} and \texttt{plot\_official.py} reproduce the comparisons and figures. AI assisted with drafting, typesetting and analysis scripts.
+
+\begin{thebibliography}{7}
+\bibitem{project} P. O'Dowd, \href{https://semtm0043-42.github.io/select-a-project.html}{Select a Project: Path Reproduction}, University of Bristol, 2026.
+\bibitem{phase2} P. O'Dowd, \href{https://semtm0043-42.github.io/phase-2.html}{Phase 2: Update the Digital Twin}, University of Bristol, 2026.
+\bibitem{jakobi} N. Jakobi, P. Husbands and I. Harvey, \href{https://doi.org/10.1007/3-540-59496-5_337}{Noise and the Reality Gap: The Use of Simulation in Evolutionary Robotics}, ECAL, pp.~704--720, 1995.
+\bibitem{pololu} Pololu, \href{https://www.pololu.com/docs/0J83/5.4}{3pi+ 32U4 User's Guide, Sect.~5.4: Quadrature Encoders}.
+\bibitem{durst} P. J. Durst et al., \href{https://doi.org/10.1155/2011/679875}{The Need for High-Fidelity Robotics Sensor Models}, \emph{Journal of Robotics}, art.~679875, 2011.
+\bibitem{truong} J. Truong et al., \href{https://proceedings.mlr.press/v205/truong23a.html}{Rethinking Sim2Real: Lower Fidelity Simulation Leads to Higher Sim2Real Transfer in Navigation}, CoRL, PMLR~205, pp.~859--870, 2023.
+\bibitem{borenstein} J. Borenstein and L. Feng, \href{https://doi.org/10.1109/70.544770}{Measurement and Correction of Systematic Odometry Errors in Mobile Robots}, \emph{IEEE Trans. Robot. Autom.}, 12(6), pp.~869--880, 1996.
+\end{thebibliography}
+\end{multicols*}
+\end{document}

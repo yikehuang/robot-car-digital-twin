@@ -29,7 +29,10 @@ void setup() {
 
   //surface.setSize(displayWidth, displayHeight);
   //surface.setLocation(0, 0);
-  surface.setTitle(Boolean.getBoolean("square.demo")?"Square Pause - OFFLINE MODEL DEMO":"Square Pause - live comparison");
+  surface.setTitle(Boolean.getBoolean("square.demo")?"Square Pause - OFFLINE MODEL DEMO":
+    Boolean.getBoolean("square.rightTurnCalibration")?"Right Turn Calibration - live comparison":
+    Boolean.getBoolean("square.leftTurnCalibration")?"Left Turn Calibration - live comparison":
+    Boolean.getBoolean("square.straightCalibration")?"Straight Calibration - live comparison":"Square Pause - live comparison");
   simulator = new Simulator(this, SURFACE_OFFSET_X_MM, SURFACE_OFFSET_Y_MM);
 
 }

@@ -25,11 +25,12 @@ class LiveSession_c {
   long previousStamp=-1, startStamp=-1, targetElapsedMs=0, stopElapsedMs=-1;
   long pauseStamp=-1, totalPausedMs=0;
   float startX=0,startY=0,startTheta=0;
-  int turnDirection=-1;
+  int turnDirection;
   String stopReason="";
 
   LiveSession_c(RobotSimulation_c modelIn,Controller_c controllerIn) {
     model=modelIn; controller=controllerIn;
+    turnDirection=controller.TURN_DIRECTION;
   }
   void freezeModel() {
     controller.setSignal(0);
@@ -46,7 +47,8 @@ class LiveSession_c {
     armed=false; frozen=false; hasRun=false; partialRun=false; timingGap=false;
     trial=-1; previousStamp=-1; startStamp=-1; targetElapsedMs=0; stopElapsedMs=-1;
     pauseStamp=-1; totalPausedMs=0;
-    startX=0;startY=0;startTheta=0;turnDirection=-1;stopReason="";
+    startX=0;startY=0;startTheta=0;turnDirection=controller.TURN_DIRECTION;stopReason="";
+    controller.turnDirection=turnDirection;
     latest=new TCPTelemetry_c(); displayed=new TCPTelemetry_c();
     robotTrace.clear(); modelTrace.clear();
     model.simulationMillis=0; model.resetForRun(0,0,0,0,0);
@@ -69,6 +71,7 @@ class LiveSession_c {
     startStamp=sample.timestampMs; targetElapsedMs=0;
     startX=sample.x;startY=sample.y;startTheta=sample.theta;
     turnDirection=sample.turnDirection;
+    controller.turnDirection=turnDirection;
     model.simulationMillis=0;
     model.resetForRun(sample.x,sample.y,sample.theta,sample.encoderLeft,sample.encoderRight);
     controller.reset(); controller.setSignal(1);
@@ -136,11 +139,11 @@ class LiveSession_c {
     timingGap=targetElapsedMs-model.getMillis()>=STEP_MS;
   }
   float[][] targetPoints() {
-    float[][] points=new float[5][2]; points[0][0]=startX;points[0][1]=startY;
-    for(int i=0;i<4;i++) {
+    float[][] points=new float[controller.turnCalibration?1:controller.straightCalibration?2:5][2]; points[0][0]=startX;points[0][1]=startY;
+    for(int i=0;i<points.length-1;i++) {
       float heading=startTheta+i*turnDirection*(float)(Math.PI/2);
-      points[i+1][0]=points[i][0]+controller.FIRST_LEG_MM*(float)Math.cos(heading);
-      points[i+1][1]=points[i][1]+controller.FIRST_LEG_MM*(float)Math.sin(heading);
+      points[i+1][0]=points[i][0]+controller.SIDE_MM*(float)Math.cos(heading);
+      points[i+1][1]=points[i][1]+controller.SIDE_MM*(float)Math.sin(heading);
     }
     return points;
   }
@@ -148,7 +151,7 @@ class LiveSession_c {
   /** Restore the latest stopped attempt, including failures, without hardware commands. */
   boolean restoreLastRun(java.io.File directory) {
     java.io.File[] files=directory.listFiles(new java.io.FilenameFilter(){
-      public boolean accept(java.io.File parent,String name){return name.startsWith("SquarePause_") && name.endsWith(".csv");}
+      public boolean accept(java.io.File parent,String name){return name.startsWith(controller.logPrefix) && name.endsWith(".csv");}
     });
     if(files==null) return false;
     java.util.Arrays.sort(files,new java.util.Comparator<java.io.File>(){
