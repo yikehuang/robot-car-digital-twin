@@ -11,3 +11,5 @@ Group video: [SEMTM0043 GROUP NAME: CLOSEAI](https://youtu.be/Ea2cmVQNnlc).
 The November 28 run is the complete held-out comparison. November 26 trial 5 is scored through action seven because of a telemetry gap in its final turn. The older videos are supporting demonstrations. Start from the README inside the code and data archive for reproduction commands.
 
 The supplementary CCW clip is the supplied MP4 byte for byte. Original filename: `4f09dbc5ff307ddd82d869a4a453c8a0.mp4`. SHA-256: `8ab976c385e8f6cb00b9fe65833a63507ab9c1a354a6d1f0dc51e49c8ea82613`. A specific CSV trial and frame-to-telemetry alignment have not been verified. The report uses the matched CSV logs and paper measurements for numerical results.
+
+[GitHub report and evidence mirror](https://github.com/yikehuang/robot-car-digital-twin/tree/main/assessment2).
