@@ -1,0 +1,16 @@
+﻿Paper record row / 纸面行,Direction / 方向,Track width (mm) / 轮间距_mm,Target (deg) / 目标_deg,Paper measurement (deg) / 纸面实测_deg,Logged trial / 电脑试跑,Onboard angle (deg) / 车载_deg,Onboard minus paper (deg) / 车载减实测_deg,Match status / 配对状态,Linked CSV / 对应CSV
+Sheet1!C18,CW,83,90,89,,,,Historical paper measurement; contemporaneous log unconfirmed / 历史纸面实测，待找同期日志,
+Sheet1!C19,CW,83.6,90,90,,,,Historical paper measurement; contemporaneous log unconfirmed / 历史纸面实测，待找同期日志,
+Sheet1!C20,CW,84.5,90,92,,,,Historical paper measurement; contemporaneous log unconfirmed / 历史纸面实测，待找同期日志,
+Right-turn calibration!F5 / 右转标定!F5,CCW,83,90,91,1,91.325,0.325,Matched / 已配对,per_trial/CCW_83.0mm_LeftTurnCalibration_83.0mm_20261128_023234_3548_boot2_trial1.csv
+Right-turn calibration!F6 / 右转标定!F6,CCW,83.6,90,93,,,,Logging session identified; trial unconfirmed / 已定位会话，具体试跑待确认,
+Right-turn calibration!F6 / 右转标定!F6,CCW,83.6,90,,1,92.413,,Candidate from the same session / 同会话候选,per_trial/CCW_83.6mm_LeftTurnCalibration_20261128_021959_20972_boot1_trial1.csv
+Right-turn calibration!F6 / 右转标定!F6,CCW,83.6,90,,2,91.444,,Candidate from the same session / 同会话候选,per_trial/CCW_83.6mm_LeftTurnCalibration_20261128_021959_20972_boot1_trial2.csv
+Right-turn calibration!F6 / 右转标定!F6,CCW,83.6,90,,3,91.832,,Candidate from the same session / 同会话候选,per_trial/CCW_83.6mm_LeftTurnCalibration_20261128_021959_20972_boot1_trial3.csv
+Right-turn calibration!F6 / 右转标定!F6,CCW,83.6,90,,4,91.638,,Candidate from the same session / 同会话候选,per_trial/CCW_83.6mm_LeftTurnCalibration_20261128_021959_20972_boot1_trial4.csv
+Right-turn calibration!F6 / 右转标定!F6,CCW,83.6,90,,5,92.026,,Candidate from the same session / 同会话候选,per_trial/CCW_83.6mm_LeftTurnCalibration_20261128_021959_20972_boot1_trial5.csv
+Right-turn calibration!F8 / 右转标定!F8,CCW,82.7,90,91,,,,Logging session identified; trial unconfirmed / 已定位会话，具体试跑待确认,
+Right-turn calibration!F8 / 右转标定!F8,CCW,82.7,90,,1,91.852,,Candidate from the same session / 同会话候选,per_trial/CCW_82.7mm_LeftTurnCalibration_82.7mm_20261128_024052_17391_boot1_trial1.csv
+Right-turn calibration!F8 / 右转标定!F8,CCW,82.7,90,,2,91.46,,Candidate from the same session / 同会话候选,per_trial/CCW_82.7mm_LeftTurnCalibration_82.7mm_20261128_024052_17391_boot1_trial2.csv
+,CW,83,90,,1,91.91,,Onboard trial; paper angle unconfirmed / 车载试跑，纸面角度未确认,per_trial/CW_83.0mm_RightTurnCalibration_83.0mm_20261128_020946_36696_boot2_trial1.csv
+,CW,83,90,,2,91.52,,Onboard trial; paper angle unconfirmed / 车载试跑，纸面角度未确认,per_trial/CW_83.0mm_RightTurnCalibration_83.0mm_20261128_020946_36696_boot2_trial2.csv

@@ -1,0 +1,7 @@
+﻿archive_video / 视频包内视频,video_time_s / 视频时间（秒）,source_csv / 源 CSV,source_line / 原始数据行,display_x_mm / 屏幕 x（毫米）,display_y_mm / 屏幕 y（毫米）,display_heading_deg / 屏幕航向（度）
+CW_Screen.mp4,2,SquarePause_20261126_155552_6946.csv,2812,199.4,-92.5,-89.8
+CW_Screen.mp4,5,SquarePause_20261126_155552_6946.csv,2876,91.5,-197.9,-179.4
+CW_Screen.mp4,10.35,SquarePause_20261126_155552_6946.csv,2972,-2.3,0.6,-362.8
+CCW_Screen.mp4,2,SquarePause_20261126_160424_2327.csv,2091,199.5,-0.5,27.7
+CCW_Screen.mp4,5,SquarePause_20261126_160424_2327.csv,2154,198.0,200.1,182.7
+CCW_Screen.mp4,10.35,SquarePause_20261126_160424_2327.csv,2270,-1.7,0.7,293.9

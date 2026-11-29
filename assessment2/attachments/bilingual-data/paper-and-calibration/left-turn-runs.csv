@@ -1,0 +1,11 @@
+﻿Left-turn calibration trials / 左转标定 · 试跑记录,,,,,,,,,,,,,,,,,,,,
+"Target, measurement and odometry are in degrees. The unmatched 90° observation is in Overview. / 目标、实测和里程计结果均为度。未配对的外测 90° 见概览。"
+Status / 状态,Trial ID / 试跑编号,Wheel radius (mm) / 轮半径 (mm),Track width (mm) / 轮间距 (mm),Target / 目标,External measurement / 外部实测,Odometry estimate / 里程计结果,External error / 外测误差,Left wheel increment (counts) / 左轮增量 (计数),Right wheel increment (counts) / 右轮增量 (计数),Δx (mm),Δy (mm),Heading change (rad) / Δ航向 (rad),Elapsed time (ms) / 耗时 (ms),Early-stop allowance (counts) / 提前停车 (计数),End reason / 结束原因,Source CSV / 源 CSV,Boot segment / 重启段,First line / 起始行,Last line / 结束行,Notes / 备注
+Complete / 完成,1,16.12,83.6,90,,92.02561626493717,,-235,240,-0.038,0.434,1.60615,845,,complete,LeftTurnCalibration_20261126_175140_812.csv,2,1681,1696,
+Complete / 完成,2,16.12,83.6,90,,92.02561626493717,,-234,241,-0.243,1.221,1.60615,840,,complete,LeftTurnCalibration_20261126_175140_812.csv,2,1737,1754,
+Complete / 完成,3,16.12,83.6,90,,92.80025520395404,,-235,244,0.017,1.25,1.61967,829,,complete,LeftTurnCalibration_20261126_175140_812.csv,2,1781,1798,
+Complete / 完成,4,16.12,83.6,90,,92.99391493870826,,-234,246,0.172,1.58,1.62305,847,,complete,LeftTurnCalibration_20261126_175140_812.csv,2,2270,2287,
+Complete / 完成,1,16.12,84.5,90,,92.57852053723842,,-240,243,-0.138,0.556,1.6158,850,,complete,LeftTurnCalibration_20261126_175707_7096.csv,2,1331,1348,
+Complete / 完成,2,16.12,84.5,90,,92.77046139860724,,-237,247,0.18,1.294,1.61915,838,,complete,LeftTurnCalibration_20261126_175707_7096.csv,2,1730,1747,
+Complete / 完成,3,16.12,84.5,90,,92.96182930218094,,-237,248,0.004,1.486,1.62249,832,,complete,LeftTurnCalibration_20261126_175707_7096.csv,2,2071,2088,
+Complete / 完成,1,16.12,83.6,90,,92.41293573444561,,-233,244,0.032,1.338,1.61291,860,,complete,LeftTurnCalibration_20261126_180122_14986.csv,1,1056,1074,

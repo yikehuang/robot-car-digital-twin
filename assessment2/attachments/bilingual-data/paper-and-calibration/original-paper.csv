@@ -1,0 +1,20 @@
+﻿Clockwise / 顺时针,Start-to-end offset (mm) / 原点和终点差（mm）,Straight 1 / 第一次直行,Turn 1 / 第一次转向,Straight 2 / 第二次直行,Turn 2 / 第二次转向,Straight 3 / 第三次直行,Turn 3 / 第三次转向,Straight 4 / 第四次直行,Turn 4 / 第四次转向
+1,（5，-2）,"203 mm, no observed heading deviation / 203mm 完全直线",93°,"204 mm, 3.5° left / 204mm 左偏3.5°",92°,"203 mm, 2.5° left / 203mm 左偏2.5°",92°,"204 mm, no observed heading deviation / 204mm 完全直线",92°
+2,（4，-2.5）,"205 mm, no observed heading deviation / 205mm 完全直线",92.5°,"203 mm, 3° left / 203mm 左偏3°",92°,"203.5 mm, 2° left / 203.5mm 左偏2°",92°,"203 mm, 3.5° left / 203mm左偏3.5°",91°
+3,（1.5，-2.5）,"204 mm, 1.5° left / 204mm 左偏1.5°",91°,"202.5 mm, 0.5° left / 202.5mm 左偏0.5°",92.5°,"203 mm, 3.5° left / 203mm 左偏3.5",92°,"202 mm, 0.5° left / 202mm 左偏0.5°",90.5°
+4
+5
+Counterclockwise / 逆时针,Start-to-end offset (mm) / 原点和终点差（mm）,Straight 1 / 第一次直行,Turn 1 / 第一次转向,Straight 2 / 第二次直行,Turn 2 / 第二次转向,Straight 3 / 第三次直行,Turn 3 / 第三次转向,Straight 4 / 第四次直行,Turn 4 / 第四次转向
+1,（-11，-5.5）,"206 mm, no observed heading deviation / 206mm 完全直线",90°,"201 mm, 1° right / 201mm 右偏1°",88.5°,"201 mm, 1° right / 201mm右偏1°",88.5°,"202 mm, 2° right / 202mm 右偏2°",88.5°
+2,（-12，-4）,"200 mm, 2° left / 200mm 左偏2°",89°,"201 mm, 4° right / 201mm 右偏4°",90°,"201 mm, 4° right / 201mm 右偏4°",90°,"201 mm, 2° right / 201mm 右偏2°",88°
+3,（-7.5，-9）,"201 mm, 3° left / 201mm 左偏3°",89°,"200 mm, 2.5° right / 200mm 右偏2.5°",89°,"199 mm, 5° right / 199mm 右偏5°",94°,"200 mm, 2° right / 200mm 右偏2°",90°
+4,（-8，-6）,"202 mm, 1° left / 202mm 左偏1°",88.5°,"200.5 mm, 3° right / 200.5mm 右偏3°",89.5°,"200 mm, 3° right / 200mm 右偏3°",93°,"201 mm, 1° right / 201mm 右偏1°",89°
+5,（-9，-7）,"201.5 mm, 2° left / 201.5mm 左偏2°",89.5°,"201 mm, 3.5° right / 201mm 右偏3.5°",88.5°,"199 mm, 4° right / 199mm 右偏4°",93°,"199 mm, 1° right / 199mm 右偏1°",88°
+,Wheel radius (mm) / 轮半径（mm）,Measured length (mm) / 实际长度（mm）
+1,16.1,204
+2,16.12,200
+3,16.135,199
+,"Track width (mm), right turn / 轮间距（mm）（右转）",Measured turn angle / 实际转动角度
+1,83,89°
+2,83.6,90°
+3,84.5,92°

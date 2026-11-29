@@ -1,4 +1,6 @@
-# Assessment 2 supporting files
+# Assessment 2 supporting files / 小组作业附件
+
+[Bilingual data and field dictionary / 中英双语数据与字段字典](bilingual-data/)
 
 Group video: [SEMTM0043 GROUP NAME: CLOSEAI](https://youtu.be/Ea2cmVQNnlc).
 

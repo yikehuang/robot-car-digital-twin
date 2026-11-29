@@ -1,0 +1,14 @@
+﻿Action number / 动作序号,Quantity compared / 比较量,Paper measurement / 纸面实测,Onboard estimate / 车载读数,Onboard minus paper / 车载减实测,First source line / 原始起行,Last source line / 原始末行,Paper measurement provenance / 纸面来源,Linked CSV / 对应CSV
+1,Straight net displacement (mm) / 直行净位移_mm,206,200.167,-5.833,1800,1831,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+1,Straight heading change (deg) / 直行航向变化_deg,0,-0.387,-0.387,1800,1831,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+2,Left-turn angle (deg) / 左转角_deg,90,92.491,2.491,1853,1870,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+3,Straight net displacement (mm) / 直行净位移_mm,201,200.008,-0.992,1872,1903,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+3,Straight heading change (deg) / 直行航向变化_deg,-1,-3.289,-2.289,1872,1903,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+4,Left-turn angle (deg) / 左转角_deg,88.5,93.653,5.153,1905,1923,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+5,Straight net displacement (mm) / 直行净位移_mm,201,200.014,-0.986,1926,1957,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+5,Straight heading change (deg) / 直行航向变化_deg,-1,-1.741,-0.741,1926,1957,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+6,Left-turn angle (deg) / 左转角_deg,88.5,91.717,3.217,1968,1985,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+7,Straight net displacement (mm) / 直行净位移_mm,202,200.019,-1.981,2007,2037,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+7,Straight heading change (deg) / 直行航向变化_deg,-2,-1.741,0.259,2007,2037,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+8,Left-turn angle (deg) / 左转角_deg,88.5,93.072,4.572,2041,2058,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv
+,Closure distance (mm) / 闭合距离_mm,12.298,1.989,-10.309,1800,2058,Operator confirmed the same paper readings as original CCW lap 1 / 用户确认同原逆时针第 1 圈,retest/CCW_Square_20261128_031159_Trial4.csv

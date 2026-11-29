@@ -1,0 +1,16 @@
+﻿Straight calibration trials / 直线标定 · 试跑记录,,,,,,,,,,,,,,,,,,,,
+"Target, measured displacement and odometry are in mm. Odometry displacement is the straight-line distance between endpoint coordinates. / 目标、实测和里程计结果均为 mm。里程计为起止坐标的直线位移。"
+Status / 状态,Trial ID / 试跑编号,Wheel radius (mm) / 轮半径 (mm),Track width (mm) / 轮间距 (mm),Target / 目标,External measurement / 外部实测,Odometry estimate / 里程计结果,External error / 外测误差,Left wheel increment (counts) / 左轮增量 (计数),Right wheel increment (counts) / 右轮增量 (计数),Δx (mm),Δy (mm),Heading change (rad) / Δ航向 (rad),Elapsed time (ms) / 耗时 (ms),Early-stop allowance (counts) / 提前停车 (计数),End reason / 结束原因,Source CSV / 源 CSV,Boot segment / 重启段,First line / 起始行,Last line / 结束行,Notes / 备注
+Complete / 完成,1,16.1,83.6,200,204,203.55705675068108,4,722,720,203.557,-0.152,-0.00675,1538,0,complete,StraightCalibration_20261126_172551_671.csv,2,5249,5280,
+Complete / 完成,2,16.1,83.6,200,204,203.55700412906452,4,722,720,203.557,0.041,-0.00675,1579,0,complete,StraightCalibration_20261126_172551_671.csv,2,5923,5955,
+Complete / 完成,1,16.135,83.6,200,198.5,199.04200081389857,-1.5,702,705,199.042,0.018,0.01015,2081,13,complete,StraightCalibration_20261126_173548_830.csv,1,1144,1186,
+Complete / 完成,2,16.135,83.6,200,199.5,198.04335125926346,-0.5,700,700,198.043,0.373,0,1553,13,complete,StraightCalibration_20261126_173548_830.csv,1,1310,1342,
+Complete / 完成,3,16.135,83.6,200,,200.03805040041757,,708,706,200.038,0.142,-0.00677,1527,13,complete,StraightCalibration_20261126_173548_830.csv,1,2207,2238,
+Complete / 完成,4,16.135,83.6,200,,199.0425957753767,,704,703,199.042,0.487,-0.00338,1552,13,complete,StraightCalibration_20261126_173548_830.csv,1,2862,2894,
+Aborted / 中止,0,16.05,83.6,200,,,,,,,,,,13,initial_stop_failed,StraightCalibration_20261126_174058_1224.csv,2,,300,Abort logged without a corresponding motion start / 有中止记录，无对应运动起点
+Complete / 完成,1,16.05,83.6,200,,199.54503256408063,,709,709,199.545,-0.114,0,1540,13,complete,StraightCalibration_20261126_174058_1224.csv,3,3094,3125,
+Complete / 完成,2,16.05,83.6,200,,199.1220003615874,,706,709,199.122,-0.012,0.0101,1532,13,complete,StraightCalibration_20261126_174058_1224.csv,3,4570,4601,
+Complete / 完成,1,16.12,83.6,200,,198.36977933647051,,701,703,198.365,-1.377,0.00676,2105,13,complete,StraightCalibration_20261126_174704_6748.csv,2,1081,1123,
+Complete / 完成,2,16.12,83.6,200,,200.5570427833438,,708,711,200.557,-0.131,0.01014,1531,13,complete,StraightCalibration_20261126_174704_6748.csv,2,1229,1260,
+Complete / 完成,1,16.12,83.6,200,,199.140007595159,,704,705,199.14,0.055,0.00338,1547,13,complete,LeftTurnCalibration_20261126_175140_812.csv,1,672,703,Filename says left turn; logged action is straight / 文件名为左转，动作记录为直线
+Aborted / 中止,2,16.12,83.6,200,,157.5803624948236,,551,564,157.58,0.338,0.04396,2846,13,right_stalled,LeftTurnCalibration_20261126_175140_812.csv,1,804,858,Filename says left turn; logged action is straight / 文件名为左转，动作记录为直线

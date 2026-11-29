@@ -1,0 +1,8 @@
+﻿Item / 项目,Description / 说明
+Difference convention / 差值符号,"Onboard estimate minus paper measurement, in mm or degrees as labelled. / 车载读数减纸面实测。单位为 mm 或 °，按各表列标题。"
+Square by action / 方形逐段,Seven laps have inferred matches to recorded onboard logs. Original CCW lap 1 lists paper readings only; unconfirmed candidates are in supplement/. / 7 圈用实际车载日志做推测配对。逆时针纸面第 1 圈只列纸面读数，未确认的候选 CSV 见 supplement/。
+CCW retest / 逆时针补测,The 28 November log records eight actions. The operator confirmed that the paper readings are those of the original CCW lap 1. Count them once. / 11 月 28 日的车载日志记录了八个动作。根据用户确认，纸面读数与原逆时针第 1 圈相同。汇总纸面样本数时只计一次。
+Square closure / 方形闭合,Paper records use the rear midpoint; onboard pose uses the axle centre. Consider this offset when comparing closure distances. / 纸面记录跟踪车尾中点，车载位姿参考轮轴中心。闭合距离可描述两者差别，参考点差异须考虑。
+Straight calibration / 直行标定,"Four ruler readings are paired with logs. For the 200 mm reading at a 16.12 mm radius, the session is known and the trial is unconfirmed. / 4 次尺量与车载日志已配对。16.12 mm 的纸面 200 mm 对应会话已定位，具体试跑未知。"
+Turn calibration / 转角标定,The 83.0 mm left turn is paired. Only sessions are known for 83.6 and 82.7 mm. The three right-turn paper readings lack contemporaneous trial IDs. / 左转 83.0 mm 已配对。83.6 和 82.7 mm 只确认了日志会话，右转三条没有同期试跑编号。
+CSV,Paths are relative to the full data archive. Comparison tables are also available in comparison/. / 路径均相对于总数据包。比较表也以 CSV 格式放在 comparison/。

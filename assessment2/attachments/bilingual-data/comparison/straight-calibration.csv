@@ -1,0 +1,9 @@
+﻿Paper record row / 纸面行,Wheel radius (mm) / 轮半径_mm,Logged trial / 电脑试跑,Target (mm) / 目标_mm,Paper measurement (mm) / 纸面实测_mm,Onboard displacement (mm) / 车载位移_mm,Onboard minus paper (mm) / 车载减实测_mm,Match status / 配对状态,Linked CSV / 对应CSV
+14,16.1,1,200,204,203.557,-0.443,Matched / 已配对,per_trial/CCW_straight_r16.100_StraightCalibration_20261126_172551_671_boot2_trial1.csv
+14,16.1,2,200,204,203.557,-0.443,Matched / 已配对,per_trial/CCW_straight_r16.100_StraightCalibration_20261126_172551_671_boot2_trial2.csv
+15,16.12,1,200,,198.37,,Candidate with same configuration / 同配置候选,per_trial/CCW_straight_r16.120_StraightCalibration_20261126_174704_6748_boot2_trial1.csv
+15,16.12,2,200,,200.557,,Candidate with same configuration / 同配置候选,per_trial/CCW_straight_r16.120_StraightCalibration_20261126_174704_6748_boot2_trial2.csv
+15,16.12,,200,200,,,Paper measurement; trial unconfirmed / 纸面记录，试跑待确认,
+16,16.135,1,200,198.5,199.042,0.542,Matched / 已配对,per_trial/CCW_straight_r16.135_StraightCalibration_20261126_173548_830_boot1_trial1.csv
+16,16.135,2,200,199.5,198.043,-1.457,Matched / 已配对,per_trial/CCW_straight_r16.135_StraightCalibration_20261126_173548_830_boot1_trial2.csv
+16,16.135,,200,199,,,Equals the mean of two measurements; averaging is undocumented in the source / 与两次实测均值一致，原表未注明取平均,

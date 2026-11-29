@@ -1,0 +1,9 @@
+﻿Paper record row / 纸面行,Direction / 方向,Paper lap / 纸面圈,Paper endpoint x (mm) / 纸面终点x_mm,Paper endpoint y (mm) / 纸面终点y_mm,Paper closure distance (mm) / 纸面闭合_mm,Onboard closure distance (mm) / 车载闭合_mm,Match status / 配对状态,Linked CSV / 对应CSV
+2,CW,1,5,-2,5.385,0.919,Inferred match / 推测配对,square_inferred/CW_paper1_SquarePause_20261119_162815_687_boot1_trial6.csv
+3,CW,2,4,-2.5,4.717,2.024,Inferred match / 推测配对,square_inferred/CW_paper2_SquarePause_20261119_162815_687_boot1_trial2.csv
+4,CW,3,1.5,-2.5,2.915,2.432,Inferred match / 推测配对,square_inferred/CW_paper3_SquarePause_20261119_162815_687_boot1_trial5.csv
+8,CCW,1,-11,-5.5,12.298,,Onboard trial unconfirmed / 车载试跑未确认,
+9,CCW,2,-12,-4,12.649,1.318,Inferred match / 推测配对,square_inferred/CCW_paper2_SquarePause_20261126_160424_2327_boot2_trial1.csv
+10,CCW,3,-7.5,-9,11.715,1.421,Inferred match / 推测配对,square_inferred/CCW_paper3_SquarePause_20261126_160424_2327_boot2_trial2.csv
+11,CCW,4,-8,-6,10,0.963,Inferred match / 推测配对,square_inferred/CCW_paper4_SquarePause_20261126_160424_2327_boot2_trial5.csv
+12,CCW,5,-9,-7,11.402,1.495,Inferred match / 推测配对,square_inferred/CCW_paper5_SquarePause_20261126_170616_3678_boot1_trial10.csv

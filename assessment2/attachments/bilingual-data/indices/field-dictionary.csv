@@ -1,0 +1,81 @@
+﻿CSV field / CSV 字段,中文含义 / Chinese meaning
+actions_complete,已完成动作数
+archive_file,视频包内文件
+archive_video,视频包内视频
+autonomous_simulation_deg,独立仿真角度（度）
+base_theta,原参数回放航向（弧度）
+base_x,原参数回放 x（毫米）
+base_y,原参数回放 y（毫米）
+boot_segment,重启段
+configuration,参数组合
+direction,方向
+display_heading_deg,屏幕航向（度）
+display_x_mm,屏幕 x（毫米）
+display_y_mm,屏幕 y（毫米）
+duration_s,时长（秒）
+elapsed_ms,经过时间（毫秒）
+embedded_creation_utc,内嵌创建时间（UTC）
+evaluation,验证数据组
+final_heading_gap_deg,终点航向差（度）
+final_position_gap_mm,终点位置差（毫米）
+first_source_line,原始起行
+fit_theta,完整拟合回放航向（弧度）
+fit_x,完整拟合回放 x（毫米）
+fit_y,完整拟合回放 y（毫米）
+gain_theta_rad,仅增益回放航向（弧度）
+gain_x_mm,仅增益回放 x（毫米）
+gain_y_mm,仅增益回放 y（毫米）
+heading_deg,航向（度）
+heading_gap_deg,航向差（度）
+heading_rmse_deg,航向 RMSE（度）
+last_source_line,原始末行
+last_stage_zero_based,最后阶段（从 0 开始）
+left_count,左轮编码器计数
+left_pwm,左轮 PWM
+log_trial,日志试跑
+match_status,配对状态
+max_gap_ms,最大采样间隔（毫秒）
+model,模型
+original_csv,原始 CSV
+original_file,原始文件名
+original_sha256,原始文件 SHA-256
+paper_lap_1_deg,第 1 圈纸面角度（度）
+paper_lap_2_deg,第 2 圈纸面角度（度）
+paper_lap_3_deg,第 3 圈纸面角度（度）
+paper_lap_4_deg,第 4 圈纸面角度（度）
+paper_lap_5_deg,第 5 圈纸面角度（度）
+per_trial_csv,分试跑 CSV
+position_gap_mm,位置差（毫米）
+position_rmse_mm,位置 RMSE（毫米）
+reason,状态原因
+retest_encoder_deg,补测编码器角度（度）
+right_count,右轮编码器计数
+right_pwm,右轮 PWM
+robot_heading_deg,车载里程计航向（度）
+robot_theta,车载里程计航向（弧度）
+robot_x,车载里程计 x（毫米）
+robot_x_mm,车载里程计 x（毫米）
+robot_y,车载里程计 y（毫米）
+robot_y_mm,车载里程计 y（毫米）
+sample_count,样本数
+samples,样本数
+sha256,SHA-256 校验值
+sim_heading_deg,仿真航向（度）
+sim_x_mm,仿真 x（毫米）
+sim_y_mm,仿真 y（毫米）
+source_csv,源 CSV
+source_line,原始数据行
+stage,阶段（从 0 开始）
+state,状态代码
+test,实验
+theta_rad,航向（弧度）
+time_ms,记录时间（毫秒）
+track_width_mm,轮间距（毫米）
+trial,试跑
+turn,转弯编号
+type,录制类型
+video_time_s,视频时间（秒）
+workbook_row,工作簿行
+workbook_sheet,工作簿页签
+x_mm,位置 x（毫米）
+y_mm,位置 y（毫米）

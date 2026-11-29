@@ -1,0 +1,20 @@
+﻿Robot calibration export / 小车标定数据导出,,,
+
+Action / 动作,Completed trials / 完成试跑,Aborted trials / 中止试跑,Matched external measurements / 已对齐外部实测
+Straight / 直线,11,2,4
+Left turn / 左转,8,0,0
+
+External measurements were reported in the conversation. Four straight trials have paired ruler measurements. Blank cells indicate no matched measurement. / 外部实测来自对话。直线仅四次有可配对尺量数据，空白表示缺少对应实测。
+An external left-turn reading of about 90° was reported at 83.6 mm track width. The corresponding log trial was not identified. / 左转外测记录为轮间距 83.6 mm 时约 90°。对话未给出对应日志试跑，故在此保留。
+A clock reset starts a new boot segment. Use the first motion and first terminal record. Source line numbers include the header. / 按时钟回退划分重启段。每次试跑取首条运动记录和首条结束记录，原始行号含表头。
+External error is the external measurement minus the target. Encoder-derived odometry can be compared separately. / 实测误差为外部实测减目标。里程计结果由编码器推算，可与外部实测分别比较。
+Parameters come from the flash records. CSV filenames indicate window mode; the robot log identifies the actual action. / 参数取自烧录记录。源 CSV 名称仅表示窗口模式，动作以车端日志为准。
+
+Source CSV file / 源 CSV 文件,Log record count / 日志记录数,Boot segment count / 重启段数
+StraightCalibration_20261126_172551_671.csv,9005,3
+StraightCalibration_20261126_173548_830.csv,5385,3
+StraightCalibration_20261126_174058_1224.csv,6336,3
+StraightCalibration_20261126_174704_6748.csv,4928,3
+LeftTurnCalibration_20261126_175140_812.csv,5515,2
+LeftTurnCalibration_20261126_175707_7096.csv,4400,2
+LeftTurnCalibration_20261126_180122_14986.csv,2230,1

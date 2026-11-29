@@ -1,0 +1,27 @@
+﻿Paper record row / 纸面行,Direction / 方向,Paper lap / 纸面圈次,Status / 状态,Candidate rank / 候选排名,Original CSV / 原始CSV,Boot segment / 重启段,Logged trial ID / 电脑试跑号,First source line / 原始起行,Last source line / 原始末行,Distance RMSE (mm) / 距离RMSE_mm,Straight heading RMSE (deg) / 直行航向RMSE_deg,Turn RMSE (deg) / 转角RMSE_deg,Similarity distance / 相似度距离,Inferred matching CSV / 推测对应CSV,Timing note / 日期说明
+Sheet1!2,CW,1,Inferred match / 推测配对,1,SquarePause_20261119_162815_687.csv,1,6,58916,69993,1.0642,1.1502,1.4448,0.9892,square_inferred/CW_paper1_SquarePause_20261119_162815_687_boot1_trial6.csv,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!2,CW,1,Other candidate / 其他候选,2,SquarePause_20261119_162815_687.csv,1,5,34720,37330,1.4211,1.3653,1.2133,1.0288,,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!2,CW,1,Other candidate / 其他候选,3,SquarePause_20261119_162815_687.csv,1,4,8275,12387,1.0533,2.0047,1.6582,1.3474,,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!3,CW,2,Other candidate / 其他候选,1,SquarePause_20261119_162815_687.csv,1,5,34720,37330,1.1141,0.8914,1.3077,0.8741,,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!3,CW,2,Inferred match / 推测配对,2,SquarePause_20261119_162815_687.csv,1,2,4976,7031,1.7614,0.8598,1.4233,1.0178,square_inferred/CW_paper2_SquarePause_20261119_162815_687_boot1_trial2.csv,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!3,CW,2,Other candidate / 其他候选,3,SquarePause_20261119_162815_687.csv,1,6,58916,69993,0.9769,1.4122,1.5562,1.1,,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!4,CW,3,Inferred match / 推测配对,1,SquarePause_20261119_162815_687.csv,1,5,34720,37330,0.4786,1.8062,1.3665,1.1436,square_inferred/CW_paper3_SquarePause_20261119_162815_687_boot1_trial5.csv,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!4,CW,3,Other candidate / 其他候选,2,SquarePause_20261119_162815_687.csv,1,6,58916,69993,0.6351,1.9331,1.4307,1.221,,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!4,CW,3,Other candidate / 其他候选,3,SquarePause_20261119_162815_687.csv,1,4,8275,12387,0.9894,2.1548,2.2751,1.6011,,Logged before the clockwise paper record was archived / 早于纸面顺时针记录入库
+Sheet1!8,CCW,1,No distinct log assigned / 未分配独立日志,,,,,,,,,,,,
+Sheet1!8,CCW,1,Other candidate / 其他候选,1,SquarePause_20261126_160424_2327.csv,2,1,1429,1662,3.6272,0.9811,2.8658,1.938,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!8,CCW,1,Other candidate / 其他候选,2,SquarePause_20261126_160424_2327.csv,2,5,5231,6695,3.4913,0.5042,3.2432,2.0119,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!8,CCW,1,Other candidate / 其他候选,3,SquarePause_20261126_160424_2327.csv,2,2,2044,2283,3.7612,1.3008,3.5334,2.2619,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!9,CCW,2,Inferred match / 推测配对,1,SquarePause_20261126_160424_2327.csv,2,1,1429,1662,1.4462,1.698,2.6767,1.6566,square_inferred/CCW_paper2_SquarePause_20261126_160424_2327_boot2_trial1.csv,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!9,CCW,2,Other candidate / 其他候选,2,SquarePause_20261126_170616_3678.csv,1,10,3811,7060,1.653,1.5143,3.1217,1.8202,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!9,CCW,2,Other candidate / 其他候选,3,SquarePause_20261126_160424_2327.csv,2,2,2044,2283,1.4427,2.0243,3.0189,1.8799,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!10,CCW,3,Inferred match / 推测配对,1,SquarePause_20261126_160424_2327.csv,2,2,2044,2283,1.1035,1.8749,2.0016,1.4198,square_inferred/CCW_paper3_SquarePause_20261126_160424_2327_boot2_trial2.csv,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!10,CCW,3,Other candidate / 其他候选,2,SquarePause_20261126_170616_3678.csv,1,10,3811,7060,1.363,1.737,2.3674,1.5369,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!10,CCW,3,Other candidate / 其他候选,3,SquarePause_20261126_160424_2327.csv,2,1,1429,1662,0.853,2.3127,2.8551,1.859,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!11,CCW,4,Other candidate / 其他候选,1,SquarePause_20261126_160424_2327.csv,2,2,2044,2283,1.7578,1.6362,2.2952,1.5263,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!11,CCW,4,Other candidate / 其他候选,2,SquarePause_20261126_170616_3678.csv,1,10,3811,7060,1.9978,1.0328,2.5738,1.5383,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!11,CCW,4,Other candidate / 其他候选,3,SquarePause_20261126_160424_2327.csv,2,1,1429,1662,1.6013,0.9896,2.8389,1.5952,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!11,CCW,4,Inferred match / 推测配对,4,SquarePause_20261126_160424_2327.csv,2,5,5231,6695,1.4165,1.3841,3.3157,1.8575,square_inferred/CCW_paper4_SquarePause_20261126_160424_2327_boot2_trial5.csv,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!12,CCW,5,Inferred match / 推测配对,1,SquarePause_20261126_170616_3678.csv,1,10,3811,7060,1.7047,1.5162,2.7489,1.6694,square_inferred/CCW_paper5_SquarePause_20261126_170616_3678_boot1_trial10.csv,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!12,CCW,5,Other candidate / 其他候选,2,SquarePause_20261126_160424_2327.csv,2,1,1429,1662,0.9507,1.6709,2.9659,1.7314,,Acquisition order unconfirmed / 采集先后尚未确认
+Sheet1!12,CCW,5,Other candidate / 其他候选,3,SquarePause_20261126_160424_2327.csv,2,2,2044,2283,1.1788,1.9895,2.7661,1.7483,,Acquisition order unconfirmed / 采集先后尚未确认
