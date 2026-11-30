@@ -14,7 +14,7 @@
 This experiment characterises how the central downward reflectance channel (DN3) changes with lateral position across a printed black strip and how its readings vary after repositioning. DN3 readings use a nominal RC discharge-time scale ($\mu$s) [1]. The robot middleware can modify these values [2].
 
 \section*{Measurement approach}
-The Pololu 3Pi+/StampC3 robot was stationary during each acquisition batch and manually translated perpendicular to the printed strip between batches. Nominal $x=0$ aligned DN3 with the centre of the 18.5\,mm strip. The operator estimated a sensor-to-paper gap of 15\,mm and reported 1\,mm ruler graduations. The protocol called for fixed orientation, lighting and power. Actual placement and height uncertainty were unmeasured.
+The Pololu 3Pi+/StampC3 robot was stationary during each acquisition batch and manually translated perpendicular to the printed strip between batches. Nominal $x=0$ aligned DN3 with the centre of the 18.5\,mm strip. The operator estimated a sensor-to-paper gap of 15\,mm and reported 1\,mm ruler graduations. The protocol called for fixed orientation, lighting and power. Lateral placement and height errors were not quantified.
 
 The initial series comprised 2571 USB records in 16 batches at 15 nominal positions ($-20$ to $+20$\,mm), at roughly 20\,Hz for 8\,s per batch. Positions were sampled in blocks by side, so position and time were confounded. Reverse keypoints and targeted $-10$\,mm rechecks were kept separate. The logs show zero PWM and constant encoders within each batch. Sensor-snapshot freshness was unverified.
 
@@ -22,22 +22,22 @@ The initial series comprised 2571 USB records in 16 batches at 15 nominal positi
 \ReportPlot{figures/profile.pdf}{Spatial response}
 {DN3 batch means; bars are observed min--max ranges, not confidence intervals. Shading marks the nominal strip; lines guide the eye. Diamond: centre recheck.}
 {fig:profile}
-Figure~\ref{fig:profile} shows white-background means of 591.30 and 597.52 at $-20$ and $+20$\,mm. The strip centre gave 1716.09 and 1709.01 on recheck. Near the nominal edges ($\pm9.25$\,mm), the means at $-10$ and $+10$\,mm were 919.41 and 893.32, respectively. The observed ranges for the background (550--625), near-edge batches (825--950) and centre (1650--1750) were disjoint. This supports a graded edge response relative to within-batch variation under the tested conditions.
+Figure~\ref{fig:profile} shows white-background means of 591.30 and 597.52 at $-20$ and $+20$\,mm. The strip centre gave 1716.09 and 1709.01 on recheck. Near the nominal edges ($\pm9.25$\,mm), the means at $-10$ and $+10$\,mm were 919.41 and 893.32, respectively. The observed ranges for the background (550--625), near-edge batches (825--950) and centre (1650--1750) were disjoint. The non-overlapping observed ranges support a graded response in this setup. The bounds describe sampled readings within each fixed placement.
 
 \columnbreak
 \ReportPlot{figures/repeatability.pdf}{Repeatability check}
 {Sequential checks at nominal $x=-10$\,mm; points are batch means, bars observed ranges. The last batch had no intentional movement.}
 {fig:repeat}
-At nominal $-10$\,mm, the mean fell by 10.68\% from the initial batch (919.41) to the reverse-stage batch (821.25). The four placement means spanned 128.16 (791.25--919.41), and the last reread without intentional movement changed the preceding mean by 0.05 (Figure~\ref{fig:repeat}). The opposite-side means differed by 26.09. This difference was smaller than the observed placement spread, so the evidence for a consistent side-to-side asymmetry is inconclusive.
+At nominal $-10$\,mm, the mean fell by 10.68\% from the initial batch (919.41) to the reverse-stage batch (821.25). The four placement means spanned 128.16 (791.25--919.41), and the last reread without intentional movement changed the preceding mean by 0.05 (Figure~\ref{fig:repeat}). The opposite-side difference in means (26.09) was smaller than the 128.16 spread at one nominal position. These batches leave consistent side-to-side asymmetry unresolved.
 
-The test cannot separate the effects of positioning, height, time and middleware on the readings. The results describe one strip under the tested conditions. The exact optical footprint and the response to other widths or surfaces remain undetermined.
+The repeatability check combines repositioning with possible changes in height and time. The readings also include middleware effects. The evidence is limited to this strip and setup.
 
 Between $-10$ and $-8$\,mm in Figure~\ref{fig:profile}, the mean rose from 919.41 to 1243.01, or about 162 nominal $\mu$s/mm over that interval. This steep local slope shows why small placement offsets matter near the edge.
 
 \section*{Implications for the digital twin}
-For simulated floor-marker detection, use a position-to-reading curve for the tested strip and height to capture the measured edge transition. A detector can trigger at a different position when the reading changes gradually across the edge.
+The measured edge transition motivates a candidate position-to-reading curve for simulated floor-marker detection at the tested strip width and height.
 
-Fit the curve from the initial scan and fix a threshold between the white and strip-centre readings before collecting validation data. At a fixed sensor height, independently reposition the robot and repeat the scans in both directions. Compare the absolute threshold-crossing position errors of the curve and a two-level point model on the same new scans. This tests whether the added detail improves the predicted detection position.
+For future validation, fit the curve to the initial scan and fix a common threshold before collecting new data. At fixed height, repeat scans in both directions with independent repositioning. Compare each model's predicted crossing position with that measured in the new scans, using absolute error. The two-level point model is the baseline. No simulation or detection validation was performed.
 
 \EvidenceNote{\raggedright \href{https://github.com/yikehuang/robot-car-digital-twin/tree/main/assessment1}{Assessment 1 data and code on GitHub}. Separate ZIPs contain original records, \texttt{EVIDENCE.md}, USB capture and figure scripts. The supporting StampC3 snapshot is unverified against the capture-time build.\par
 P.~O'Dowd, 2026. [1] \href{https://semtm0043-42.github.io/reflectance.html}{Surface Reflectance Sensors}. [2] \href{https://semtm0043-42.github.io/course-introduction.html}{Course Introduction}. ChatGPT/Codex assisted with acquisition planning, analysis and drafting.\par}
