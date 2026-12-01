@@ -54,12 +54,14 @@ Controlled & Same replay input, initial pose, geometry and 10~ms maximum integra
 \end{minipage}
 
 \subsection*{Metrics}
-Position RMSE uses the Euclidean gap at each common sample. Heading RMSE uses wrapped angular differences. Closure is the distance between initial and final position. A completed trial records eight actions and terminal completion. Aborted or incomplete traces remain in the evidence but are excluded from full-lap scoring.
+Position RMSE uses the Euclidean gap at each common sample. Heading RMSE uses wrapped angular differences. Closure is the distance between initial and final position. Full-lap scoring requires all eight actions and a terminal completion record.
 
 \subsection*{Procedure and analysis}
 We measured the physical robot using the midpoints of the front and rear of the chassis. Before each run, we aligned the robot with the marked starting direction and reset the encoder-based pose. We logged PWM commands, encoder counts and the estimated pose during the run. For each complete lap, we marked both chassis points at nine settled poses: the start and after each of the eight actions. The directed line from the rear midpoint to the front midpoint defined the robot's heading. For each straight, we measured the distance between the initial and final rear marks and the change in heading between the two marked poses. For each turn, we measured the angle between the pre-turn and post-turn heading lines and recorded the turning direction. We defined the initial rear midpoint as the origin, with $+y$ along the initial heading and $+x$ to the robot's right. After the fourth turn, we recorded the final rear-point coordinates and calculated the closure error as $e_c = \sqrt{x_f^2 + y_f^2}$, where $x_f$ and $y_f$ are the final rear-point coordinates in millimetres. These measurements describe displacement and heading changes between stationary poses. Continuous tracking would be needed to measure the full travelled path.
 
-The fit used trials 1 and 2 from 26 November (16:04). The held-out lap was trial 4 on 28 November (03:11, CSV lines 1800--2058, 256 unique timestamps, 58~ms maximum sample gap). Historical trial 5 provides a seven-action check (1,273 timestamps, 100~ms maximum sample gap over that prefix). The final turn had incomplete telemetry. All four variants replay identical PWM within each trace, keeping the last command at each timestamp. For autonomous simulation we align completed actions to allow different dwell times. The operator confirmed the retest readings match paper lap 1. They are counted once. Laps 2--5 show unpaired repeat variation.
+We fitted the model to CCW trials 1 and 2 in the 26 November log. Trial 5 reached completion, but a 312~ms gap during its final turn exceeded the replay limit of 200~ms under motor power. We scored its first seven actions (1,273 timestamps, maximum gap 100~ms). In the 28 November retest, trials 1--3 recorded remote stops; trial 2 also recorded a left-wheel stall. Trial 4 supplied the held-out full lap (CSV lines 1800--2058, 256 timestamps, maximum gap 58~ms). Each model replayed the same PWM sequence, holding the last command at each timestamp.
+
+The operator identified the paper readings for retest trial 4 as those entered for CCW paper lap 1. The final worksheet in \texttt{Robot\_Trials\_Comparison.xlsx} records this identification and the CSV line ranges for each action. We counted these readings once and used paper laps 2--5 for between-lap variation. We aligned the autonomous simulation by completed action to accommodate different waiting times.
 
 \section{Results}
 \PaperFigure[54mm]{figures/path_comparison.pdf}{}{}
@@ -95,7 +97,7 @@ Table~\ref{tab:ablation} favours gain calibration. Adding fitted time constants 
 \subsection*{Practical debugging}
 During early straight tests, the left wheel responded more slowly under the same PWM command. Motor resistance was not measured, so the cause remained unresolved. To limit per-stage retuning, we tried a shared initial PWM of 65. We observed steadier motion and about 1--2\dg\ of heading deviation in that exploratory setup. The held-out lap began at PWM 60 per wheel.
 
-After an interrupted run, the physical path alone did not identify the last completed action. We ran the twin alongside the robot and matched the four straight and four turn boundaries to the paper marks using the logged stage and completion status. Transfer to other paths remains untested.
+When the robot paused, the logged stage and completion flag identified the last action. These markers define the action boundaries used in our comparisons. The video illustrates the sequence; the comparison uses the worksheet and telemetry records.
 
 \subsection*{Limitations and next experiment}
 Paper closure follows the rear mark and the two digital estimates follow the axle centre. Comparison requires adding the measured axle-to-mark vector, rotated by heading, at both endpoints. That offset and marking uncertainty were unquantified. Figure~\ref{fig:turns} shows between-lap spread. Only one complete lap supports the paired comparison, and encoder replay cannot distinguish slip from odometry error.
