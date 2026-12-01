@@ -35,9 +35,7 @@ The repeatability check combines repositioning with possible changes in height a
 Between $-10$ and $-8$\,mm in Figure~\ref{fig:profile}, the mean rose from 919.41 to 1243.01, or about 162 nominal $\mu$s/mm over that interval. This steep local slope shows why small placement offsets matter near the edge.
 
 \section*{Implications for the digital twin}
-The measured edge transition motivates a candidate position-to-reading curve for simulated floor-marker detection at the tested strip width and height.
-
-For future validation, fit the curve to the initial scan and fix a common threshold before collecting new data. At fixed height, repeat scans in both directions with independent repositioning. Compare each model's predicted crossing position with that measured in the new scans, using absolute error. The two-level point model is the baseline. No simulation or detection validation was performed.
+Our square-path controller uses wheel encoders. If floor markers are added for localisation, the measured DN3 response could help predict where the robot detects a strip edge. On six reverse-stage batches, a lookup fitted to the initial scan (mean at each $|x|$) gave a mean absolute error of 55 nominal $\mu$s, versus 255 for a sharp edge fitted to the same centre and background. The largest lookup error was 201 at $-8$\,mm. On new, independently aligned scans, compare both models at a common threshold using crossing-position error (mm).
 
 \EvidenceNote{\raggedright \href{https://github.com/yikehuang/robot-car-digital-twin/tree/main/assessment1}{Assessment 1 data and code on GitHub}. Separate ZIPs contain original records, \texttt{EVIDENCE.md}, USB capture and figure scripts. The supporting StampC3 snapshot is unverified against the capture-time build.\par
 P.~O'Dowd, 2026. [1] \href{https://semtm0043-42.github.io/reflectance.html}{Surface Reflectance Sensors}. [2] \href{https://semtm0043-42.github.io/course-introduction.html}{Course Introduction}. ChatGPT/Codex assisted with acquisition planning, analysis and drafting.\par}
