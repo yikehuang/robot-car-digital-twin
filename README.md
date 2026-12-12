@@ -1,5 +1,7 @@
 # 机器人小车数字孪生 / Robot Car Digital Twin
 
+**[Zeqi Dong · Robotics & Machine Vision | 本学期项目作品集](portfolio/)** · Robot car · Apple counting · Resistor bands · MuJoCo · Depth correction
+
 基于编码器反馈的机器人小车与独立的 Processing 数字孪生，目标路线为**每边 200 mm 的顺时针正方形**。用于布里斯托大学 Robotics Science & Systems（SEMTM0043/SEMTM42）小组项目。
 
 An encoder-controlled robot car and an independent Processing digital twin for a **clockwise square with 200 mm sides**, developed for group work in University of Bristol Robotics Science & Systems (SEMTM0043/SEMTM42).
