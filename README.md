@@ -1,6 +1,6 @@
 # 机器人小车数字孪生 / Robot Car Digital Twin
 
-**[Zeqi Dong · Robotics & Machine Vision | 本学期项目作品集](portfolio/)** · Robot car · Apple counting · Resistor bands · MuJoCo · Depth correction
+**[Zeqi Dong · Robotics & Machine Vision | 项目作品集](portfolio/)** · [FYP 机械臂插装](portfolio/fyp/) · [AUBO i5 机械臂小车](portfolio/mobile-manipulator/) · [Tactile Robotics 触觉机器人](tactile-robotics/)
 
 基于编码器反馈的机器人小车与独立的 Processing 数字孪生，目标路线为**每边 200 mm 的顺时针正方形**。用于布里斯托大学 Robotics Science & Systems（SEMTM0043/SEMTM42）小组项目。
 

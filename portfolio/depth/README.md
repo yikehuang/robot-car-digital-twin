@@ -1,5 +1,7 @@
 # Depth estimation for robot manipulation
 
+[Active tactile robotics project · 最新项目入口](../../tactile-robotics/) · This page preserves the initial experiment snapshot.
+
 ## Planning around an obstacle
 
 In the [MuJoCo experiment](arm.ipynb), monocular depth put the top of a 270 mm obstacle at roughly 37 mm. The direct route passed through the simulated obstacle. Projecting the RGB mask between the tabletop and an assumed height bound produced a more conservative collision box. RRT then found a route around it.

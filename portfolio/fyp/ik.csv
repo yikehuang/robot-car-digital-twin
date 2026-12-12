@@ -1,0 +1,4 @@
+method,mean_position_mm,median_position_mm,mean_time_ms,median_time_ms,successes,targets
+NN-only,592.5,620.2,1.63,1.66,0,9
+Jacobian-only,14.4,0.8,24.74,9.67,8,9
+Hybrid,14.4,0.8,25.28,8.49,8,9
