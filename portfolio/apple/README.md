@@ -21,3 +21,12 @@ python detect.py detector.pt tile.jpg --threshold 0.25
 This example uses the demo's raw score cutoff. It returns boxes and a count before depth rescoring. The training images, weights and original depth feature extractor are outside this public selection. Run the [offline check](../verify.py) to audit the archived metrics without those assets.
 
 苹果计数以单张裁片为单位。漏检和误检可能在总数中相互抵消，所以这里同时报告逐图平均绝对误差和误差不超过一个苹果的比例。
+
+## Source guide · 原始训练脚本
+
+- [train.py](train.py) is the original local training utility from the apple project archive. It checks one-class YOLO labels and rejects filenames shared across training and validation. Its defaults describe a trial run. They do not reproduce the locked Fit220 pipeline.
+- [demo_excerpt.py](demo_excerpt.py) preserves the original two-view function from the refined Colab demo, including its notebook globals. [detect.py](detect.py) is the standalone inference adaptation.
+
+From this directory run `python train.py --data dataset --check-only`. Supply `images/train`, `images/val`, `labels/train` and `labels/val` under the dataset directory. The check only inspects names and label contents. For training, use a compatible PyTorch environment, install the [archived dependencies](requirements.txt) and omit `--check-only`. The default weights download on first use.
+
+[All projects](../)

@@ -11,45 +11,46 @@ I study how robots move from a perception estimate to a physical action. My unde
 | ![Four stages of grasp and insertion](fyp/insertion.png) | ![Sampled contact experiment](../tactile-robotics/contact_mae.png) |
 | **Hybrid IK.** I compared three solvers on nine poses. Both refined solvers reached eight targets. I then examined object motion during release. | **Sparse depth correction.** Five simulated samples reduced local error from 107.35 to 6.76 mm on one chair surface. A separate MuJoCo experiment tested approach planning. |
 
-## Earlier work · 本科项目
+## Project directory · 11 个独立项目页面
 
-| Project | Focus | Available evidence |
+Select a project for its methods, results and limitations. The code column opens the implementation directly.
+
+### Manipulation and control · 机械臂与控制
+
+| Project | Code | Source and scope |
 | --- | --- | --- |
-| [SAT301 · 机械臂抓取与插装](fyp/) | Neural IK, Jacobian refinement and release dynamics | Thesis figures, comparison data and analysis code |
-| [AUBO i5 · 机械臂小车](mobile-manipulator/) | Mobile-base and manipulator modelling | Scene configuration and limitations |
-| [MEC303 · 视觉引导机械臂](undergraduate/#vision-arm) | YOLOv5, Raspberry Pi, TCP/JSON | System design |
-| [MEC305 · JetHexa 六足机器人](undergraduate/#jethexa) | ROS, Gazebo, IMU and PID | Navigation and balance experiments |
-| [MEC305 · 自平衡摩托车](undergraduate/#balance) | Nonlinear dynamics, LQR and physical PD control | Group report results |
-| [INT304 · 图像分类与开集识别](undergraduate/#open-set) | NumPy MLP, PCA, SVM | Closed-set and rejection metrics |
+| [01 · SAT301 机械臂抓取与插装](fyp/) | [IK refinement](fyp/refine.py) · [Results](fyp/analyse.py) | Thesis equation reimplementation and recorded data |
+| [02 · AUBO i5 移动机械臂](mobile-manipulator/) | [Path and IK](mobile-manipulator/path.py) | Reconstructed trajectory, Cartesian test fixture |
+| [03 · MEC303 视觉机械臂](vision-arm/) | [Waypoints](vision-arm/waypoints.py) | Recorded targets, offline replay |
+| [04 · MEC305 JetHexa 六足机器人](jethexa/) | [Route check](jethexa/route.py) | Reference geometry from lab notes |
+| [05 · MEC305 自平衡摩托车](balance/) | [LQR](balance/lqr.py) | Python reproduction of the team MATLAB model |
+| [06 · 小车数字孪生](robot-car/) | [Firmware](../robot-programs/StampC3_SquarePause/StampC3_SquarePause.ino) · [Twin](../robot-programs/DigitalTwin_SquarePause/DigitalTwin_SquarePause.pde) | Original team source, pause-enabled variant |
 
-## Postgraduate projects · 硕士阶段
+### Machine vision · 机器视觉
 
-University of Bristol · Robotics | UWE Bristol · Machine Vision
-
-| Project | Engineering question | Evidence |
+| Project | Code | Source and scope |
 | --- | --- | --- |
-| [Robot car · 小车数字孪生](../assessment2/) | Which motor model reproduces a physical square? | [Report](../assessment2/main.tex) · [Trial data](../assessment2/attachments/bilingual-data/) · [Video](https://youtu.be/Ea2cmVQNnlc) |
-| [Fit220 · 苹果计数](apple/) | Does depth improve counting after flip fusion? | [Inference code](apple/detect.py) · [277 tile records](apple/counts.csv) |
-| [Resistor bands · 电阻色环](resistors/) | Where do two team pipelines lose bands? | [Scan example](resistors/scan.py) · [Photo comparisons](resistors/counts.csv) |
-| [Arm planning · 机械臂避障](../tactile-robotics/) | Can an underestimated obstacle invalidate a path? | [MuJoCo notebook](../tactile-robotics/arm.ipynb) · [94 poses](../tactile-robotics/trajectory.csv) |
-| [Depth correction · 模拟触点校正](../tactile-robotics/chair.ipynb) | How much local bias can sparse samples remove? | [Experiment and limits](../tactile-robotics/) |
+| [07 · INT304 图像分类与开集识别](recognition/) | [MLP](recognition/mlp.py) · [Source excerpts](recognition/source/) | Report screenshots and compact adaptation |
+| [08 · Fit220 苹果计数](apple/) | [Training](apple/train.py) · [Inference](apple/detect.py) | Original local training utility and adapted inference |
+| [09 · 电阻色环计数](resistors/) | [Lab edge scan](resistors/scan.py) | Independent example alongside team results |
 
-## Robot car · CLOSEAI team project
+### Tactile robotics · 触觉机器人研究
 
-The Pololu 3pi+ with a StampC3 runs an encoder feedback loop every 10 ms. The Processing twin simulates the motion independently. The [original demo](../README.md) turns clockwise. For the assessed counterclockwise run, our team compared four 200 mm straights and four left turns against encoder logs and physical marks.
+| Project | Code | Source and scope |
+| --- | --- | --- |
+| [10 · 机械臂视觉避障](../tactile-robotics/arm-planning/) | [Python](../tactile-robotics/arm-planning/experiment.py) · [Notebook](../tactile-robotics/arm.ipynb) | Original experiment, MuJoCo simulation |
+| [11 · 模拟触点深度校正](../tactile-robotics/contact-depth/) | [Python](../tactile-robotics/contact-depth/experiment.py) · [Notebook](../tactile-robotics/chair.ipynb) | Original experiment, reference depth samples |
 
-Adding fitted motor time constants to calibrated gains increased full-lap position RMSE by **5.08 mm**, although it reduced error by 1.56 mm on a shorter historical segment. Only one complete lap supported this paired comparison. Paper marks and odometry also tracked different points on the chassis.
+[Research log and proposed experiments](../tactile-robotics/PLAN.md)
 
-## Check the measurements
+## Quick checks · 离线复核
 
-From the repository root, run **Python 3.10+** with no third-party packages.
+From the repository root, Python 3.10+ can check the stored numerical results without training a model or connecting hardware.
 
 ```sh
+python portfolio/fyp/analyse.py
 python portfolio/verify.py
+python tactile-robotics/check.py
 ```
 
-The script checks archived apple counts, resistor band totals and sampled arm clearances. Each project page distinguishes measured results, simulations and examples added for this portfolio. The notebooks require separate dependencies.
-
-![Arm approaching the target along a curved route around the obstacle](../tactile-robotics/trajectory.png)
-
-小车与电阻项目涉及团队协作。我的机器视觉工作重点是 Fit220 苹果计数。电阻页面列出小组对比结果和独立编写的扫描示例。机械臂与模拟触点是两项独立实验。
+项目页分别标注原始代码、根据实验资料复写的程序和补充示例。小车和电阻项目涉及团队合作。我的机器视觉工作重点是 Fit220 苹果计数。触觉实验使用模拟触点，尚未完成真实传感器闭环验证。

@@ -3,7 +3,7 @@
 **SAT301 · Undergraduate final year project · Zeqi Dong · 2025–26**  
 六轴机械臂抓取与插装 | MuJoCo · Python · Neural networks · Jacobian IK
 
-Can an initial guess from a neural network reduce the work needed to align a gripped cylinder with a hole? I modelled an S3-60 Eco 2024 arm with a Pika gripper and tested the controller in MuJoCo.
+Can an initial guess from a neural network reduce the work needed to align a gripped cylinder with a hole? I modelled an S3-60 Eco 2024 arm with a Robotiq 2F-85-style two-finger gripper (thesis Appendix A.2) and tested the controller in MuJoCo.
 
 <img src="insertion.png" width="590" alt="Four simulation frames showing approach, grasp, lift and alignment">
 
@@ -36,3 +36,9 @@ In one recorded trial the horizontal offset grew from **3.6 to 4.3 mm**. The sig
 [IK summary](ik.csv) and [release measurements](release.csv) transcribe Table 3.2 and Appendix C.1 of my SAT301 final thesis, *Hybrid Neural Network and Jacobian-Based Inverse Kinematics Control for Robotic Arm Grasping and Insertion in MuJoCo Simulation*. The figures are from Chapter 3. Run `python analyse.py` here to compare the recorded values. This analysis script was added for the portfolio. The original controller, meshes, training data and weights are outside this release.
 
 [Project index](../) · [Current work on depth and contact](../../tactile-robotics/)
+
+## Controller example · 雅可比局部修正
+
+[refine.py](refine.py) implements the pseudoinverse update from equation 2.3. The solver takes an initial joint estimate, a residual function and a Jacobian. Run `python refine.py` with NumPy. A two-link fixture checks convergence independently of the trained network. The full simulation used the six-axis model and the gripper’s `pinch` reference site.
+
+这段代码按论文公式复写，用平面双连杆验证迭代。原始六轴控制程序、训练权重与模型网格未包含在此示例中。

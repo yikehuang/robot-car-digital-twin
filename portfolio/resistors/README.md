@@ -16,3 +16,9 @@ The three group photos give **1.67 vs 2.67** mean absolute band errors per photo
 Run `python scan.py` with NumPy for a synthetic check. With OpenCV installed, `python scan.py crop.png` reports candidate edge columns on a tightly cropped horizontal resistor. The example uses illustrative thresholds and omits body detection, band grouping and classification. The [recorded results](counts.csv) come from the group demonstration.
 
 电阻小组负责原检测与分类流程。这里的扫描示例只定位颜色变化边缘，不能直接将边缘数量当作色环数量。
+
+## Reading the code · 代码说明
+
+[boundaries()](scan.py) samples parallel lines, calculates adjacent CIELAB distances and counts how many lines support each possible edge. A one-line change in the synthetic test checks robustness to local noise. Run `python ../verify.py` from this folder to audit the two archived band-count metrics separately. The original team classifiers are outside this public example.
+
+[All projects](../)

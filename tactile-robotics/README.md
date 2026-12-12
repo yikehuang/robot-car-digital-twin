@@ -51,3 +51,7 @@ Use separate Python 3.11 Jupyter or Colab sessions with Git, PyTorch, NumPy, Mat
 
 - [Middlebury stereo data, Adirondack](https://vision.middlebury.edu/stereo/data/scenes2014/) supplies the input image, calibration and reference disparity.
 - [Depth Pro 2](https://github.com/apple-aiml-research/ml-depth-pro-2) supplies the monocular estimator. The notebooks retrieve dependencies externally.
+
+## Individual projects · 分项目入口
+
+[01 · Sparse contact correction](contact-depth/) · [02 · Arm approach planning](arm-planning/) · [All projects](../portfolio/)

@@ -17,3 +17,14 @@ The original scene notes establish the model configuration. No measured tracking
 这项实验把机械臂安装在可平移的底座上。两个滑移关节简化了底座运动，当前记录只支持说明场景建模，尚不能证明实车运动或避障性能。
 
 [Project index](../)
+
+## Trajectory code · 轨迹规划
+
+My experiment used a sinusoidal path and passed each numerical IK solution to the next L-BFGS-B solve. The base in the original MuJoCo scene used these two joint definitions.
+
+```xml
+<joint name="car_x" type="slide" axis="1 0 0"/>
+<joint name="car_y" type="slide" axis="0 1 0"/>
+```
+
+[path.py](path.py) reconstructs the 500-point reference using a 0.5 m span, 0.1 m amplitude and two cycles. The example chooses the XY plane. Run `python path.py` with NumPy and SciPy. The test uses a Cartesian fixture for the forward function. The original AUBO scene and STL files are unavailable here. No AUBO accuracy is inferred from this test.
